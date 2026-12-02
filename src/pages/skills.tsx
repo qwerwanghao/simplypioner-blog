@@ -1,209 +1,160 @@
-import React from 'react';
-import Layout from '../components/Layout';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import Layout from '@/components/Layout';
+import SkillBar from '@/components/SkillBar';
+import { DEV_TOOLS, PLATFORMS, SKILL_GROUPS } from '@/data/portfolio';
 
-// 技能数据
-const skillCategories = [
-  {
-    title: '精通技能',
-    color: 'from-green-500 to-emerald-400',
-    skills: [
-      { name: 'Unity3D', level: 95, icon: '🎮' },
-      { name: 'C#', level: 92, icon: '💎' },
-      { name: 'UGUI', level: 90, icon: '🖥️' },
-      { name: 'Lua', level: 85, icon: '🌙' },
-      { name: 'OOP设计模式', level: 88, icon: '🏗️' },
-      { name: 'Editor工具开发', level: 90, icon: '🔧' },
-    ],
-  },
-  {
-    title: '熟练技能',
-    color: 'from-blue-500 to-cyan-400',
-    skills: [
-      { name: 'ECS/JobSystem', level: 70, icon: '⚡' },
-      { name: '网络同步', level: 72, icon: '🌐' },
-      { name: '热更新', level: 78, icon: '🔄' },
-      { name: 'AssetBundle', level: 80, icon: '📦' },
-      { name: 'CI/CD (蓝盾/Jenkins)', level: 75, icon: '🚀' },
-      { name: '性能分析 (Profiler)', level: 85, icon: '📊' },
-    ],
-  },
-  {
-    title: '了解技能',
-    color: 'from-purple-500 to-pink-400',
-    skills: [
-      { name: 'TypeScript', level: 65, icon: '📘' },
-      { name: 'React/Next.js', level: 60, icon: '⚛️' },
-      { name: 'Shader基础', level: 55, icon: '🎨' },
-      { name: 'Python', level: 60, icon: '🐍' },
-      { name: 'SQL数据库', level: 58, icon: '🗄️' },
-      { name: 'Docker', level: 50, icon: '🐳' },
-    ],
-  },
+const TIER_FILTERS = [
+  { key: 'all', label: '全部层级' },
+  { key: 'master', label: '精通核心' },
+  { key: 'proficient', label: '熟练进阶' },
+  { key: 'familiar', label: '拓展视野' },
 ];
-
-// 平台经验
-const platforms = [
-  { name: 'Android', icon: '🤖', years: '5.5年' },
-  { name: 'iOS', icon: '🍎', years: '5.5年' },
-  { name: 'Switch', icon: '🎮', years: '3年' },
-  { name: 'Windows', icon: '🪟', years: '5.5年' },
-];
-
-// 工具经验
-const tools = [
-  'Visual Studio',
-  'VS Code',
-  'Git',
-  'SVN',
-  'Jira',
-  'Confluence',
-  'Unity Profiler',
-  'Memory Profiler',
-  'RenderDoc',
-  'Xcode',
-  'Android Studio',
-  '蓝盾CI/CD',
-];
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.4 },
-  },
-};
-
-const SkillBar = ({ name, level, icon }: { name: string; level: number; icon: string }) => (
-  <motion.div variants={itemVariants} className="mb-4">
-    <div className="flex items-center justify-between mb-1">
-      <span className="flex items-center text-gray-700 dark:text-gray-300">
-        <span className="mr-2">{icon}</span>
-        {name}
-      </span>
-      <span className="text-sm text-gray-500 dark:text-gray-400">{level}%</span>
-    </div>
-    <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-      <motion.div
-        className="h-full bg-gradient-to-r from-blue-500 to-teal-400 rounded-full"
-        initial={{ width: 0 }}
-        whileInView={{ width: `${level}%` }}
-        viewport={{ once: true }}
-        transition={{ duration: 1, ease: 'easeOut' }}
-      />
-    </div>
-  </motion.div>
-);
 
 const SkillsPage = () => {
+  const [activeTier, setActiveTier] = useState('all');
+
+  const visibleGroups =
+    activeTier === 'all'
+      ? SKILL_GROUPS
+      : SKILL_GROUPS.filter((group) => group.id === activeTier);
+
   return (
-    <Layout title="技能展示 | 王浩的个人博客" description="我的技术技能和开发工具经验">
-      <section className="py-20 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* 页面标题 */}
+    <Layout
+      title="技能树 | 王浩 · SimplyPioner"
+      description="Unity3D、C#、Lua、性能优化、跨平台交付与研发工具链技能矩阵"
+      canonicalPath="/skills"
+    >
+      {/* Header Band */}
+      <section className="bg-[var(--band-violet-bg)] studio-dot-grid border-b-2 border-[var(--border-ink)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-18">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            transition={{ duration: 0.45 }}
+            className="max-w-3xl space-y-4"
           >
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-teal-400">
-                技能展示
-              </span>
+            <span className="arcade-kicker">SKILL TREE · ATTRIBUTE MATRIX</span>
+            <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-[var(--band-violet-ink)]">
+              游戏客户端研发技能树
             </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              5.5年游戏开发经验，精通Unity3D和C#，擅长性能优化和跨平台开发。
+            <p className="text-base sm:text-lg text-[var(--text-primary)]/85 leading-relaxed">
+              5.5+ 年一线游戏工程实践沉淀，围绕 Unity3D 引擎架构、性能调优、多端发布与工具链自动化持续升级能力点。
             </p>
           </motion.div>
 
-          {/* 技能分类 */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-            {skillCategories.map((category, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2, duration: 0.5 }}
-                className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl"
-              >
-                <h2 className={`text-xl font-bold mb-6 bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}>
-                  {category.title}
-                </h2>
-                <motion.div
-                  variants={containerVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
+          {/* Tier Filter */}
+          <div className="mt-8 flex flex-wrap gap-2.5">
+            {TIER_FILTERS.map((tier) => {
+              const active = activeTier === tier.key;
+              return (
+                <button
+                  key={tier.key}
+                  type="button"
+                  onClick={() => setActiveTier(tier.key)}
+                  className={`px-4 py-2 rounded-xl border-2 border-[var(--border-ink)] text-sm font-bold transition-all ${
+                    active
+                      ? 'bg-[#14141A] text-[#FAF7F2] dark:bg-[#34D399] dark:text-[#0B1914] shadow-[3px_3px_0_0_var(--shadow-ink)]'
+                      : 'bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:-translate-y-0.5'
+                  }`}
                 >
-                  {category.skills.map((skill, skillIndex) => (
-                    <SkillBar key={skillIndex} {...skill} />
+                  {tier.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Matrix */}
+      <section className="bg-[var(--bg-primary)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-16">
+          <div
+            className={`grid grid-cols-1 gap-6 ${
+              visibleGroups.length === 1 ? 'max-w-3xl mx-auto' : 'lg:grid-cols-3'
+            }`}
+          >
+            {visibleGroups.map((group) => (
+              <div key={group.id} className="arcade-card p-6 flex flex-col">
+                <div className="mb-6 pb-4 border-b border-[var(--border-subtle)]">
+                  <span
+                    className={`inline-block px-2.5 py-0.5 rounded-md border border-[var(--border-ink)] font-mono text-[11px] font-black mb-2 ${
+                      group.accent === 'emerald'
+                        ? 'bg-[var(--band-mint-bg)] text-[var(--band-mint-ink)]'
+                        : group.accent === 'cobalt'
+                        ? 'bg-[var(--band-cobalt-bg)] text-[var(--band-cobalt-ink)]'
+                        : 'bg-[var(--band-violet-bg)] text-[var(--band-violet-ink)]'
+                    }`}
+                  >
+                    {group.badge}
+                  </span>
+                  <h2 className="text-xl font-black text-[var(--text-primary)]">{group.title}</h2>
+                  <p className="text-xs text-[var(--text-tertiary)] mt-1">{group.description}</p>
+                </div>
+
+                <div className="space-y-5 flex-1">
+                  {group.skills.map((skill) => (
+                    <SkillBar
+                      key={skill.name}
+                      name={skill.name}
+                      level={skill.level}
+                      code={skill.code}
+                      note={skill.note}
+                      accent={group.accent}
+                    />
                   ))}
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
             ))}
           </div>
 
-          {/* 平台经验 */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-16"
-          >
-            <h2 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-8">
-              平台开发经验
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {platforms.map((platform, index) => (
-                <motion.div
-                  key={index}
-                  whileHover={{ scale: 1.05, y: -5 }}
-                  className="bg-white dark:bg-gray-800 rounded-xl p-6 text-center shadow-lg"
-                >
-                  <div className="text-4xl mb-3">{platform.icon}</div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white">{platform.name}</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">{platform.years}</p>
-                </motion.div>
+          {/* Target Platforms */}
+          <div>
+            <div className="mb-6">
+              <span className="font-mono text-xs font-black text-[var(--accent-primary)] uppercase tracking-widest">
+                CROSS-PLATFORM SHIPPING
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight mt-1">多平台发布经验</h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {PLATFORMS.map((platform) => (
+                <div key={platform.name} className="arcade-card arcade-card-interactive p-5">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="px-2.5 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[#14141A] text-[#34D399] font-mono text-xs font-black">
+                      {platform.code}
+                    </span>
+                    <span className="font-mono text-xs font-bold text-[var(--text-tertiary)]">
+                      {platform.years}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-black text-[var(--text-primary)]">{platform.name}</h3>
+                  <p className="text-xs text-[var(--text-secondary)] mt-2 leading-relaxed">
+                    {platform.detail}
+                  </p>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          {/* 开发工具 */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-8">
-              开发工具
-            </h2>
-            <div className="flex flex-wrap justify-center gap-3">
-              {tools.map((tool, index) => (
-                <motion.span
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05 }}
-                  whileHover={{ scale: 1.1 }}
-                  className="px-4 py-2 bg-gradient-to-r from-blue-500/10 to-teal-400/10 dark:from-blue-500/20 dark:to-teal-400/20 border border-blue-200 dark:border-blue-800 rounded-full text-gray-700 dark:text-gray-300 text-sm font-medium"
+          {/* Dev Toolchain */}
+          <div className="arcade-card p-6 sm:p-8 bg-[var(--band-mint-bg)]">
+            <div className="mb-5">
+              <span className="font-mono text-xs font-black text-[var(--band-mint-ink)] uppercase tracking-widest">
+                DAILY INVENTORY
+              </span>
+              <h2 className="text-2xl font-black text-[var(--band-mint-ink)] mt-1">常用研发与分析工具</h2>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              {DEV_TOOLS.map((tool) => (
+                <span
+                  key={tool}
+                  className="px-3.5 py-2 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)] text-sm font-bold text-[var(--text-primary)] shadow-[2px_2px_0_0_var(--shadow-ink)]"
                 >
                   {tool}
-                </motion.span>
+                </span>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
     </Layout>

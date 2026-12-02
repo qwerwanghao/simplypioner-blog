@@ -1,7 +1,6 @@
-import React from 'react';
-import { GetStaticProps, GetStaticPaths } from 'next';
+import React, { useEffect, useState } from 'react';
+import { GetStaticPaths } from 'next';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { MDXRemote, MDXRemoteSerializeResult } from 'next-mdx-remote';
 import { serialize } from 'next-mdx-remote/serialize';
 import rehypeHighlight from 'rehype-highlight';
@@ -10,102 +9,236 @@ import remarkGfm from 'remark-gfm';
 import Layout from '@/components/Layout';
 import { MDXComponents } from '@/components/MDXComponents';
 import Comments from '@/components/Comments';
-import { getPostBySlug, getAllSlugs, PostMeta } from '@/lib/mdx';
+import {
+  extractHeadings,
+  getAllPosts,
+  getAllSlugs,
+  getPostBySlug,
+  PostMeta,
+  TocHeading,
+} from '@/lib/mdx';
 
 interface PostPageProps {
   meta: PostMeta;
   source: MDXRemoteSerializeResult;
+  headings: TocHeading[];
+  prevPost: PostMeta | null;
+  nextPost: PostMeta | null;
 }
 
-const PostPage = ({ meta, source }: PostPageProps) => {
+const PostPage = ({ meta, source, headings, prevPost, nextPost }: PostPageProps) => {
+  const [readProgress, setReadProgress] = useState(0);
+  const [coverFailed, setCoverFailed] = useState(false);
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      if (docHeight <= 0) {
+        setReadProgress(0);
+        return;
+      }
+      setReadProgress(Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)));
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    return () => window.removeEventListener('scroll', updateProgress);
+  }, [meta.slug]);
+
+  useEffect(() => {
+    setCoverFailed(false);
+    setMobileTocOpen(false);
+  }, [meta.slug]);
+
+  const showCover = Boolean(meta.coverImage && meta.coverImage.trim().length > 0 && !coverFailed);
+
   return (
     <Layout
-      title={`${meta.title} | 王浩的个人博客`}
+      title={`${meta.title} | 王浩 · SimplyPioner`}
       description={meta.excerpt}
+      ogImage={showCover ? meta.coverImage : undefined}
+      ogType="article"
+      canonicalPath={`/blog/${meta.slug}`}
+      publishedTime={meta.date}
     >
-      <article className="min-h-screen pt-24 pb-20 bg-[var(--bg-primary)]">
-        <div className="max-w-3xl mx-auto px-6">
-          {/* Back Link */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="mb-10"
-          >
+      {/* Fixed Reading Progress Bar */}
+      <div
+        aria-hidden="true"
+        className="fixed top-16 left-0 right-0 h-1.5 z-40 bg-transparent pointer-events-none"
+      >
+        <div
+          className="h-full bg-[#10B981] transition-[width] duration-75"
+          style={{ width: `${readProgress}%` }}
+        />
+      </div>
+
+      {/* Article Header Band */}
+      <section className="bg-[var(--band-mint-bg)] studio-dot-grid border-b-2 border-[var(--border-ink)]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+          <div className="mb-6">
             <Link
               href="/blog"
-              className="inline-flex items-center text-sm text-[var(--text-tertiary)] hover:text-[var(--text-primary)] transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)] text-xs font-mono font-extrabold text-[var(--text-primary)] shadow-[2px_2px_0_0_var(--shadow-ink)] hover:-translate-y-0.5 transition-transform"
             >
-              <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
-              </svg>
-              博客
+              <span>← 返回博客列表</span>
             </Link>
-          </motion.div>
+          </div>
 
-          {/* Article Header */}
-          <motion.header
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-12"
-          >
-            {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-5">
-              {meta.tags.map((tag, index) => (
-                <span key={index} className="apple-tag">
-                  {tag}
-                </span>
-              ))}
+          <div className="flex flex-wrap gap-2 mb-4">
+            {meta.tags.map((tag) => (
+              <span key={tag} className="arcade-chip">
+                #{tag}
+              </span>
+            ))}
+          </div>
+
+          <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight leading-[1.2] text-[var(--text-primary)] mb-5">
+            {meta.title}
+          </h1>
+
+          <p className="text-sm sm:text-base text-[var(--text-primary)]/80 leading-relaxed max-w-3xl mb-6">
+            {meta.excerpt}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs font-bold text-[var(--band-mint-ink)]">
+            <span className="px-3 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)] text-[var(--text-primary)]">
+              DATE: {meta.date}
+            </span>
+            {meta.readingTime && (
+              <span className="px-3 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[#14141A] text-[#34D399]">
+                READ: {meta.readingTime}
+              </span>
+            )}
+            <span className="px-3 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)] text-[var(--text-primary)]">
+              AUTHOR: 王浩
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Article Body + TOC */}
+      <article className="bg-[var(--bg-primary)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+          {/* Optional Cover Banner (graceful omission when absent) */}
+          {showCover && (
+            <div className="max-w-4xl mx-auto mb-10 rounded-2xl overflow-hidden border-2 border-[var(--border-ink)] shadow-[5px_5px_0_0_var(--shadow-ink)] bg-[var(--bg-secondary)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={meta.coverImage}
+                alt={meta.title}
+                onError={() => setCoverFailed(true)}
+                className="w-full max-h-[420px] object-cover block"
+              />
+            </div>
+          )}
+
+          {/* Mobile TOC Collapsible */}
+          {headings.length > 0 && (
+            <div className="xl:hidden max-w-3xl mx-auto mb-8">
+              <div className="arcade-card overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setMobileTocOpen((prev) => !prev)}
+                  className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-black text-[var(--text-primary)] bg-[var(--bg-tertiary)]"
+                >
+                  <span className="font-mono">目录大纲 ({headings.length})</span>
+                  <span>{mobileTocOpen ? '▲ 收起' : '▼ 展开'}</span>
+                </button>
+                {mobileTocOpen && (
+                  <nav aria-label="文章目录" className="p-4 border-t-2 border-[var(--border-ink)]">
+                    <ul className="space-y-2 text-sm">
+                      {headings.map((h) => (
+                        <li key={h.id} className={h.level === 3 ? 'pl-4' : ''}>
+                          <a
+                            href={`#${h.id}`}
+                            onClick={() => setMobileTocOpen(false)}
+                            className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors block py-0.5"
+                          >
+                            {h.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
+              </div>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-10 items-start">
+            {/* Main Prose Column */}
+            <div className="xl:col-span-8 xl:col-start-2 min-w-0">
+              <div className="arcade-card p-6 sm:p-10 bg-[var(--bg-secondary)]">
+                <div className="studio-prose">
+                  <MDXRemote {...source} components={MDXComponents} />
+                </div>
+              </div>
+
+              {/* Prev / Next Navigation */}
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {prevPost ? (
+                  <Link
+                    href={`/blog/${prevPost.slug}`}
+                    className="arcade-card arcade-card-interactive p-5 block"
+                  >
+                    <span className="font-mono text-[11px] font-bold text-[var(--text-tertiary)] block mb-1">
+                      ← 上一篇
+                    </span>
+                    <span className="font-extrabold text-sm text-[var(--text-primary)] line-clamp-2">
+                      {prevPost.title}
+                    </span>
+                  </Link>
+                ) : (
+                  <div className="hidden sm:block" />
+                )}
+
+                {nextPost && (
+                  <Link
+                    href={`/blog/${nextPost.slug}`}
+                    className="arcade-card arcade-card-interactive p-5 block sm:text-right"
+                  >
+                    <span className="font-mono text-[11px] font-bold text-[var(--text-tertiary)] block mb-1">
+                      下一篇 →
+                    </span>
+                    <span className="font-extrabold text-sm text-[var(--text-primary)] line-clamp-2">
+                      {nextPost.title}
+                    </span>
+                  </Link>
+                )}
+              </div>
+
+              {/* Giscus Comments */}
+              <Comments />
             </div>
 
-            {/* Title */}
-            <h1 className="text-3xl md:text-4xl font-semibold text-[var(--text-primary)] mb-5 leading-tight tracking-tight">
-              {meta.title}
-            </h1>
-
-            {/* Meta Info */}
-            <div className="flex flex-wrap items-center gap-4 text-sm text-[var(--text-tertiary)]">
-              <span>{meta.date}</span>
-              <span className="w-1 h-1 rounded-full bg-[var(--text-tertiary)]" />
-              <span>{meta.readingTime}</span>
-            </div>
-          </motion.header>
-
-          {/* Article Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="prose"
-          >
-            <MDXRemote {...source} components={MDXComponents} />
-          </motion.div>
-
-          {/* Article Footer */}
-          <motion.footer
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="mt-20 pt-8 border-t border-[var(--border-color)]"
-          >
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
-              <p className="text-[var(--text-secondary)] text-sm">
-                感谢阅读！如有问题欢迎交流讨论。
-              </p>
-              <Link
-                href="/blog"
-                className="apple-btn apple-btn-primary text-sm"
-              >
-                查看更多文章
-                <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
-            </div>
-          </motion.footer>
-
-          {/* Comments */}
-          <Comments />
+            {/* Desktop Sticky TOC */}
+            {headings.length > 0 && (
+              <aside className="hidden xl:block xl:col-span-3 sticky top-24">
+                <div className="arcade-card p-5 bg-[var(--bg-secondary)]">
+                  <p className="font-mono text-xs font-black uppercase tracking-widest text-[var(--accent-primary)] mb-3 pb-2 border-b border-[var(--border-subtle)]">
+                    TABLE OF CONTENTS
+                  </p>
+                  <nav aria-label="文章目录">
+                    <ul className="space-y-2 text-xs leading-relaxed max-h-[65vh] overflow-y-auto pr-1">
+                      {headings.map((h) => (
+                        <li key={h.id} className={h.level === 3 ? 'pl-3.5' : ''}>
+                          <a
+                            href={`#${h.id}`}
+                            className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors block py-0.5"
+                          >
+                            {h.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                </div>
+              </aside>
+            )}
+          </div>
         </div>
       </article>
     </Layout>
@@ -124,8 +257,8 @@ export const getStaticPaths: GetStaticPaths = async () => {
   };
 };
 
-export const getStaticProps = async ({ params }: { params: { slug: string } }) => {
-  const slug = params.slug;
+export const getStaticProps = async ({ params }: { params?: { slug?: string } }) => {
+  const slug = String(params?.slug || '');
   const post = getPostBySlug(slug);
 
   if (!post) {
@@ -134,22 +267,31 @@ export const getStaticProps = async ({ params }: { params: { slug: string } }) =
     };
   }
 
+  const allPosts = getAllPosts();
+  const currentIndex = allPosts.findIndex((item) => item.slug === slug);
+  const prevPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
+  const nextPost =
+    currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
+
+  const headings = extractHeadings(post.content);
+
   const mdxSource = await serialize(post.content, {
     mdxOptions: {
       remarkPlugins: [remarkGfm],
-      rehypePlugins: [
-        rehypeHighlight,
-        rehypeSlug,
-      ],
+      rehypePlugins: [rehypeHighlight, rehypeSlug],
     },
   });
 
   const { content, ...meta } = post;
+  void content;
 
   return {
     props: {
       meta,
       source: mdxSource,
+      headings,
+      prevPost,
+      nextPost,
     },
   };
 };

@@ -1,111 +1,114 @@
 import React from 'react';
 import Head from 'next/head';
+import { SITE_META, SITE_URL } from '@/lib/siteConfig';
 
 interface SEOProps {
-    title?: string;
-    description?: string;
-    keywords?: string;
-    ogImage?: string;
-    ogType?: 'website' | 'article';
-    canonicalUrl?: string;
-    publishedTime?: string;
-    modifiedTime?: string;
-    author?: string;
+  title?: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  canonicalPath?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
 }
 
 const SEO = ({
-    title = '王浩的个人博客',
-    description = 'Unity3D高级开发工程师，5.5年游戏开发经验，专注于MOBA和ARPG类型游戏开发，擅长性能优化和跨平台适配。',
-    keywords = 'Unity3D, 游戏开发, C#, Lua, MOBA, ARPG, 性能优化, 王浩, 前端开发',
-    ogImage = '/images/og-image.jpg',
-    ogType = 'website',
-    canonicalUrl,
-    publishedTime,
-    modifiedTime,
-    author = '王浩',
+  title = SITE_META.name,
+  description = SITE_META.defaultDescription,
+  keywords = SITE_META.defaultKeywords,
+  ogImage = SITE_META.ogImage,
+  ogType = 'website',
+  canonicalPath,
+  publishedTime,
+  modifiedTime,
+  author = SITE_META.author,
 }: SEOProps) => {
-    const siteUrl = 'https://wanghao.dev';
-    const fullTitle = title === '王浩的个人博客' ? title : `${title} | 王浩的个人博客`;
-    const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+  const fullTitle = title.includes(SITE_META.shortName) || title === SITE_META.name
+    ? title
+    : `${title} | ${SITE_META.name}`;
+  const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+  const canonicalUrl = canonicalPath
+    ? `${SITE_URL}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`
+    : undefined;
 
-    return (
-        <Head>
-            {/* 基础 Meta 标签 */}
-            <title>{fullTitle}</title>
-            <meta name="description" content={description} />
-            <meta name="keywords" content={keywords} />
-            <meta name="author" content={author} />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <meta charSet="utf-8" />
+  return (
+    <Head>
+      <title>{fullTitle}</title>
+      <meta name="description" content={description} />
+      <meta name="keywords" content={keywords} />
+      <meta name="author" content={author} />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta charSet="utf-8" />
 
-            {/* Canonical URL */}
-            {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+      {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
-            {/* Open Graph / Facebook */}
-            <meta property="og:type" content={ogType} />
-            <meta property="og:title" content={fullTitle} />
-            <meta property="og:description" content={description} />
-            <meta property="og:image" content={fullOgImage} />
-            <meta property="og:site_name" content="王浩的个人博客" />
-            <meta property="og:locale" content="zh_CN" />
-            {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+      {/* Open Graph */}
+      <meta property="og:type" content={ogType} />
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={fullOgImage} />
+      <meta property="og:site_name" content={SITE_META.name} />
+      <meta property="og:locale" content="zh_CN" />
+      {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 
-            {/* Twitter */}
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content={fullTitle} />
-            <meta name="twitter:description" content={description} />
-            <meta name="twitter:image" content={fullOgImage} />
+      {/* Twitter */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={fullOgImage} />
 
-            {/* 文章特定 Meta */}
-            {ogType === 'article' && publishedTime && (
-                <meta property="article:published_time" content={publishedTime} />
-            )}
-            {ogType === 'article' && modifiedTime && (
-                <meta property="article:modified_time" content={modifiedTime} />
-            )}
-            {ogType === 'article' && author && (
-                <meta property="article:author" content={author} />
-            )}
+      {/* Article Meta */}
+      {ogType === 'article' && publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )}
+      {ogType === 'article' && modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime} />
+      )}
+      {ogType === 'article' && author && (
+        <meta property="article:author" content={author} />
+      )}
 
-            {/* Favicon */}
-            <link rel="icon" href="/favicon.ico" />
-            <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-            <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-            <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-            <link rel="manifest" href="/site.webmanifest" />
+      {/* Icons & Manifest (all exist in /public) */}
+      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      <link rel="icon" href="/favicon.ico" />
+      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+      <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+      <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+      <link rel="manifest" href="/site.webmanifest" />
 
-            {/* 主题色 */}
-            <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-            <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+      <meta name="theme-color" content="#D9F7EA" media="(prefers-color-scheme: light)" />
+      <meta name="theme-color" content="#0E1017" media="(prefers-color-scheme: dark)" />
 
-            {/* 结构化数据 */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        '@context': 'https://schema.org',
-                        '@type': 'Person',
-                        name: '王浩',
-                        url: siteUrl,
-                        jobTitle: 'Unity3D高级开发工程师',
-                        email: 'qwerwanghao@gmail.com',
-                        sameAs: [
-                            'https://github.com/qwerwanghao',
-                        ],
-                        knowsAbout: [
-                            'Unity3D',
-                            'C#',
-                            'Lua',
-                            'Game Development',
-                            'MOBA Games',
-                            'ARPG Games',
-                            'Performance Optimization',
-                        ],
-                    }),
-                }}
-            />
-        </Head>
-    );
+      {/* Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Person',
+            name: SITE_META.author,
+            alternateName: SITE_META.shortName,
+            url: SITE_URL,
+            jobTitle: SITE_META.role,
+            email: SITE_META.email,
+            sameAs: [SITE_META.githubUrl],
+            knowsAbout: [
+              'Unity3D',
+              'C#',
+              'Lua',
+              'Game Development',
+              'MOBA Games',
+              'ARPG Games',
+              'Performance Optimization',
+              'Unity Editor Tools',
+            ],
+          }),
+        }}
+      />
+    </Head>
+  );
 };
 
 export default SEO;

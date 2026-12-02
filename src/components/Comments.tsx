@@ -4,41 +4,53 @@ import Giscus from '@giscus/react';
 import { useTheme } from '@/hooks/useTheme';
 
 export default function Comments() {
-    const { isDark, mounted } = useTheme();
+  const { isDark, mounted } = useTheme();
 
-    // 等待客户端 mount 后再渲染 Giscus，避免 hydration 不匹配导致组件重载
-    if (!mounted) {
-        return (
-            <section className="mt-20 pt-10 border-t border-[var(--border-color)]">
-                <h2 className="text-xl font-semibold text-[var(--text-primary)] mb-8 tracking-tight">
-                    评论
-                </h2>
-                <div className="h-32 flex items-center justify-center">
-                    <span className="text-[var(--text-tertiary)]">加载评论中...</span>
-                </div>
-            </section>
-        );
-    }
-
+  if (!mounted) {
     return (
-        <section className="mt-20 pt-10 border-t border-[var(--border-color)]">
-            <h2 className="text-xl font-semibold text-[var(--text-primary)] mb-8 tracking-tight">
-                评论
-            </h2>
-            <Giscus
-                repo="qwerwanghao/simplypioner-blog"
-                repoId="R_kgDOOCYWwA"
-                category="Announcements"
-                categoryId="DIC_kwDOOCYWwM4C1N5Y"
-                mapping="pathname"
-                strict="0"
-                reactionsEnabled="1"
-                emitMetadata="0"
-                inputPosition="top"
-                theme={isDark ? 'dark' : 'light'}
-                lang="zh-CN"
-                loading="lazy"
-            />
-        </section>
+      <section className="mt-16 arcade-card p-6 sm:p-8">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl font-black text-[var(--text-primary)] tracking-tight">
+            读者讨论
+          </h2>
+          <span className="font-mono text-xs text-[var(--text-tertiary)]">GISCUS</span>
+        </div>
+        <div className="h-32 flex items-center justify-center rounded-xl bg-[var(--bg-tertiary)] border border-[var(--border-subtle)]">
+          <span className="text-sm font-mono text-[var(--text-tertiary)]">加载评论中...</span>
+        </div>
+      </section>
     );
+  }
+
+  return (
+    <section className="mt-16 arcade-card p-6 sm:p-8">
+      <div className="flex items-center justify-between mb-6 pb-4 border-b border-[var(--border-subtle)]">
+        <div>
+          <h2 className="text-xl font-black text-[var(--text-primary)] tracking-tight">
+            读者讨论
+          </h2>
+          <p className="text-xs text-[var(--text-tertiary)] mt-1">
+            基于 GitHub Discussions · 欢迎留言交流游戏架构与性能优化
+          </p>
+        </div>
+        <span className="px-2.5 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--band-mint-bg)] text-[var(--band-mint-ink)] font-mono text-[11px] font-extrabold">
+          GISCUS
+        </span>
+      </div>
+      <Giscus
+        repo="qwerwanghao/simplypioner-blog"
+        repoId="R_kgDOOCYWwA"
+        category="Announcements"
+        categoryId="DIC_kwDOOCYWwM4C1N5Y"
+        mapping="pathname"
+        strict="0"
+        reactionsEnabled="1"
+        emitMetadata="0"
+        inputPosition="top"
+        theme={isDark ? 'dark' : 'light'}
+        lang="zh-CN"
+        loading="lazy"
+      />
+    </section>
+  );
 }

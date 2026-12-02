@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FFE8E6"/>
+  <g opacity="0.2" stroke="#881337" stroke-width="1">
+    <path d="M0 45H800M0 90H800M0 135H800M0 180H800M0 225H800M0 270H800M0 315H800M0 360H800M0 405H800"/>
+    <path d="M80 0V450M160 0V450M240 0V450M320 0V450M400 0V450M480 0V450M560 0V450M640 0V450M720 0V450"/>
+  </g>
+  <rect x="40" y="34" width="212" height="36" rx="18" fill="#14141A"/>
+  <text x="58" y="57" fill="#FB7185" font-family="ui-monospace, monospace" font-size="14" font-weight="700">UNITY · UGUI LAYERS</text>
+  <!-- Layered Isometric Canvas Cards -->
+  <rect x="130" y="190" width="300" height="150" rx="18" fill="#FAF7F2" stroke="#14141A" stroke-width="4"/>
+  <text x="154" y="316" fill="#6C7082" font-family="ui-monospace, monospace" font-size="14" font-weight="700">STATIC CANVAS · 0 REBUILD</text>
+  <rect x="210" y="146" width="300" height="150" rx="18" fill="#FFF1CC" stroke="#14141A" stroke-width="4"/>
+  <text x="234" y="272" fill="#5C3500" font-family="ui-monospace, monospace" font-size="14" font-weight="700">DYNAMIC HUD · POOLED</text>
+  <rect x="290" y="102" width="300" height="150" rx="18" fill="#14141A"/>
+  <rect x="284" y="96" width="300" height="150" rx="18" fill="#34D399" stroke="#14141A" stroke-width="4"/>
+  <text x="310" y="140" fill="#14141A" font-family="ui-monospace, monospace" font-size="16" font-weight="800">BATCH MERGE: ACTIVE</text>
+  <text x="310" y="176" fill="#094A39" font-family="ui-monospace, monospace" font-size="14" font-weight="700">RAYCAST TARGET: MIN</text>
+  <rect x="310" y="196" width="248" height="28" rx="8" fill="#14141A"/>
+  <text x="326" y="215" fill="#FAF7F2" font-family="ui-monospace, monospace" font-size="13" font-weight="700">DRAW CALLS -62% · 60 FPS</text>
+  <text x="40" y="406" fill="#881337" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="900">UGUI 动静分离与渲染合批优化</text>
+</svg>

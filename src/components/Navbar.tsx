@@ -3,7 +3,16 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
-import useTheme from '../hooks/useTheme';
+import useTheme from '@/hooks/useTheme';
+
+const NAV_ITEMS = [
+  { href: '/', label: '首页', code: '01' },
+  { href: '/projects', label: '作品集', code: '02' },
+  { href: '/blog', label: '博客', code: '03' },
+  { href: '/skills', label: '技能树', code: '04' },
+  { href: '/about', label: '关于我', code: '05' },
+  { href: '/contact', label: '联系', code: '06' },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,99 +21,100 @@ const Navbar = () => {
   const router = useRouter();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const menuItems = [
-    { href: '/', label: '首页' },
-    { href: '/about', label: '关于' },
-    { href: '/projects', label: '项目' },
-    { href: '/skills', label: '技能' },
-    { href: '/blog', label: '博客' },
-    { href: '/contact', label: '联系' }
-  ];
+  useEffect(() => {
+    setIsOpen(false);
+  }, [router.asPath]);
 
   const isActive = (href: string) => {
     if (href === '/') return router.pathname === '/';
-    return router.pathname.startsWith(href);
+    return router.pathname === href || router.pathname.startsWith(`${href}/`);
   };
 
   return (
-    <motion.nav
-      className={`fixed w-full z-50 transition-all duration-300 ${scrolled
-          ? 'apple-glass'
-          : 'bg-transparent'
-        }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 border-b-2 ${
+        scrolled
+          ? 'border-[var(--border-ink)] shadow-[0_3px_0_0_var(--shadow-ink)]'
+          : 'border-[var(--border-ink)]/70'
+      }`}
+      style={{
+        backgroundColor: 'var(--surface-nav)',
+        backdropFilter: 'blur(12px)',
+      }}
     >
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="flex items-center justify-between h-12">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="text-base font-medium text-[var(--text-primary)] hover:opacity-70 transition-opacity"
-          >
-            Wang Hao
-          </Link>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        {/* Brand Emblem */}
+        <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <span className="w-9 h-9 rounded-xl bg-[#10B981] border-2 border-[var(--border-ink)] shadow-[2px_2px_0_0_var(--shadow-ink)] flex items-center justify-center transition-transform group-hover:-translate-y-0.5">
+            <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4" fill="#FAF7F2" stroke="#14141A" strokeWidth="2.2" />
+              <rect x="8" y="8" width="8" height="8" rx="1.8" fill="#FBBF24" stroke="#14141A" strokeWidth="2" />
+            </svg>
+          </span>
+          <div className="leading-none">
+            <span className="block font-black text-base tracking-tight text-[var(--text-primary)]">
+              SIMPLYPIONER
+            </span>
+            <span className="block font-mono text-[10px] font-bold tracking-widest text-[var(--text-tertiary)] uppercase mt-0.5">
+              WANG HAO · GAME DEV
+            </span>
+          </div>
+        </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            {menuItems.map((item) => (
+        {/* Desktop Nav */}
+        <nav aria-label="主导航" className="hidden md:flex items-center gap-1.5">
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(item.href);
+            return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm transition-colors duration-200 ${isActive(item.href)
-                    ? 'text-[var(--text-primary)] font-medium'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                  }`}
+                className={`px-3.5 py-1.5 rounded-xl text-sm font-bold transition-all border-2 ${
+                  active
+                    ? 'bg-[#14141A] text-[#FAF7F2] dark:bg-[#34D399] dark:text-[#0B1914] border-[var(--border-ink)] shadow-[2px_2px_0_0_var(--shadow-ink)]'
+                    : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)]'
+                }`}
               >
                 {item.label}
               </Link>
-            ))}
+            );
+          })}
+        </nav>
 
-            {/* Theme Toggle */}
-            {mounted && (
-              <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
-            )}
-          </div>
+        {/* Right HUD Controls */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <span className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--band-mint-bg)] text-[var(--band-mint-ink)] font-mono text-[11px] font-bold">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            UNITY3D · 60FPS
+          </span>
+
+          {mounted && <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />}
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center gap-4">
-            {mounted && (
-              <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
-            )}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-              aria-label="Toggle menu"
-            >
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.5"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                {isOpen ? (
-                  <path d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path d="M4 8h16M4 16h16" />
-                )}
-              </svg>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="md:hidden w-10 h-10 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)] shadow-[2px_2px_0_0_var(--shadow-ink)] flex items-center justify-center text-[var(--text-primary)]"
+            aria-label={isOpen ? '关闭菜单' : '打开菜单'}
+            aria-expanded={isOpen}
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {isOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Dropdown */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -112,27 +122,31 @@ const Navbar = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden apple-glass"
+            className="md:hidden overflow-hidden border-t-2 border-[var(--border-ink)] bg-[var(--bg-primary)]"
           >
-            <div className="px-6 py-4 space-y-1">
-              {menuItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`block py-2.5 text-base transition-colors ${isActive(item.href)
-                      ? 'text-[var(--text-primary)] font-medium'
-                      : 'text-[var(--text-secondary)]'
+            <nav aria-label="移动端导航" className="px-4 py-4 grid grid-cols-2 gap-2.5">
+              {NAV_ITEMS.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex items-center justify-between px-4 py-3 rounded-xl border-2 border-[var(--border-ink)] font-bold text-sm ${
+                      active
+                        ? 'bg-[#14141A] text-[#FAF7F2] dark:bg-[#34D399] dark:text-[#0B1914] shadow-[2px_2px_0_0_var(--shadow-ink)]'
+                        : 'bg-[var(--bg-secondary)] text-[var(--text-primary)]'
                     }`}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
+                  >
+                    <span>{item.label}</span>
+                    <span className="font-mono text-[11px] opacity-65">{item.code}</span>
+                  </Link>
+                );
+              })}
+            </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </header>
   );
 };
 

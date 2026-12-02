@@ -2,8 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['localhost'],
+    unoptimized: true,
   },
-}
+};
 
-module.exports = nextConfig 
+module.exports = nextConfig;

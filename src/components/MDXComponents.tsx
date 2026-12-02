@@ -2,257 +2,249 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
-// Custom Link Component
-const CustomLink = ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => {
-    const isInternalLink = href && (href.startsWith('/') || href.startsWith('#'));
+const CustomLink = ({
+  href,
+  children,
+  ...props
+}: React.AnchorHTMLAttributes<HTMLAnchorElement>) => {
+  const isInternalLink = href && (href.startsWith('/') || href.startsWith('#'));
 
-    if (isInternalLink) {
-        return (
-            <Link href={href} {...props}>
-                {children}
-            </Link>
-        );
-    }
-
+  if (isInternalLink) {
     return (
-        <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
-            {children}
-        </a>
+      <Link
+        href={href}
+        className="font-semibold text-[var(--accent-cobalt)] underline decoration-2 underline-offset-4 hover:opacity-80 transition-opacity"
+        {...props}
+      >
+        {children}
+      </Link>
     );
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-semibold text-[var(--accent-cobalt)] underline decoration-2 underline-offset-4 hover:opacity-80 transition-opacity"
+      {...props}
+    >
+      {children}
+    </a>
+  );
 };
 
-// Custom Image Component
-const CustomImage = ({ src, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => {
-    if (!src) return null;
-    
-    // Check if it's an external URL
-    const isExternal = src.startsWith('http');
-    
-    return (
-        <span className="block my-8 relative w-full h-auto flex justify-center">
-            {isExternal ? (
-                 // Fallback for external images if domain not configured in next.config.js
-                 // eslint-disable-next-line @next/next/no-img-element
-                <img
-                    src={src}
-                    alt={alt || ''}
-                    className="rounded-xl max-w-full h-auto"
-                    {...props}
-                />
-            ) : (
-                <Image
-                    src={src}
-                    alt={alt || ''}
-                    width={800}
-                    height={450}
-                    unoptimized={true}
-                    className="rounded-xl max-w-full h-auto object-cover"
-                    style={{
-                         maxWidth: '100%',
-                         height: 'auto',
-                    }}
-                    {...props}
-                />
-            )}
+const CustomImage = ({
+  src,
+  alt,
+  ...props
+}: React.ImgHTMLAttributes<HTMLImageElement>) => {
+  if (!src) return null;
+  const isExternal = src.startsWith('http');
+
+  return (
+    <span className="block my-8">
+      <span className="block overflow-hidden rounded-2xl border-2 border-[var(--border-ink)] shadow-[4px_4px_0_0_var(--shadow-ink)] bg-[var(--bg-secondary)]">
+        {isExternal ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={alt || ''}
+            decoding="async"
+            className="w-full h-auto block"
+            {...props}
+          />
+        ) : (
+          <Image
+            src={src}
+            alt={alt || ''}
+            width={960}
+            height={540}
+            loading="eager"
+            unoptimized
+            className="w-full h-auto block"
+            style={{ maxWidth: '100%', height: 'auto' }}
+            {...props}
+          />
+        )}
+      </span>
+      {alt && (
+        <span className="block text-center text-xs font-mono text-[var(--text-tertiary)] mt-2.5">
+          ▲ {alt}
         </span>
-    );
+      )}
+    </span>
+  );
 };
 
-// Custom Pre Component - Apple Style
 const CustomPre = ({ children, ...props }: React.HTMLAttributes<HTMLPreElement>) => {
-    return (
-        <pre
-            className="my-8 p-5 rounded-xl overflow-x-auto text-sm leading-relaxed"
-            style={{
-                backgroundColor: 'var(--bg-secondary)',
-                border: '1px solid var(--border-color)',
-            }}
-            {...props}
-        >
-            {children}
-        </pre>
-    );
+  return (
+    <pre
+      className="my-7 p-5 rounded-2xl overflow-x-auto text-sm leading-relaxed border-2 border-[var(--border-ink)] shadow-[4px_4px_0_0_var(--shadow-ink)] bg-[#111420] text-[#E6EDF3]"
+      {...props}
+    >
+      {children}
+    </pre>
+  );
 };
 
-// Custom Code Component
-const CustomCode = ({ children, className, ...props }: React.HTMLAttributes<HTMLElement>) => {
-    if (className) {
-        return <code className={className} {...props}>{children}</code>;
-    }
-
+const CustomCode = ({
+  children,
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLElement>) => {
+  if (className) {
     return (
-        <code
-            className="px-1.5 py-0.5 rounded-md text-sm font-mono"
-            style={{
-                backgroundColor: 'var(--bg-secondary)',
-                color: 'var(--accent-blue)',
-            }}
-            {...props}
-        >
-            {children}
-        </code>
+      <code className={className} {...props}>
+        {children}
+      </code>
     );
+  }
+
+  return (
+    <code
+      className="px-1.5 py-0.5 rounded-md text-[0.875em] font-mono font-semibold border border-[var(--border-ink)]/30 bg-[var(--bg-tertiary)] text-[var(--accent-crimson)]"
+      {...props}
+    >
+      {children}
+    </code>
+  );
 };
 
-// Callout Component - Apple Style
 interface CalloutProps {
-    type?: 'info' | 'warning' | 'tip' | 'danger' | 'important';
-    children: React.ReactNode;
+  type?: 'info' | 'warning' | 'tip' | 'danger' | 'important';
+  children: React.ReactNode;
 }
 
-const Callout = ({ type = 'info', children }: CalloutProps) => {
-    const styles = {
-        info: {
-            bg: 'rgba(0, 113, 227, 0.08)',
-            border: 'rgba(0, 113, 227, 0.3)',
-            icon: 'ℹ️'
-        },
-        warning: {
-            bg: 'rgba(255, 159, 10, 0.08)',
-            border: 'rgba(255, 159, 10, 0.3)',
-            icon: '⚠️'
-        },
-        tip: {
-            bg: 'rgba(52, 199, 89, 0.08)',
-            border: 'rgba(52, 199, 89, 0.3)',
-            icon: '💡'
-        },
-        danger: {
-            bg: 'rgba(255, 59, 48, 0.08)',
-            border: 'rgba(255, 59, 48, 0.3)',
-            icon: '🚨'
-        },
-        important: {
-            bg: 'rgba(175, 82, 222, 0.08)',
-            border: 'rgba(175, 82, 222, 0.3)',
-            icon: '📌'
-        },
-    };
-
-    const style = styles[type];
-
-    return (
-        <div
-            className="my-8 p-5 rounded-xl flex gap-3"
-            style={{
-                backgroundColor: style.bg,
-                border: `1px solid ${style.border}`,
-            }}
-        >
-            <span className="text-lg flex-shrink-0">{style.icon}</span>
-            <div className="text-[var(--text-secondary)] text-sm leading-relaxed">
-                {children}
-            </div>
-        </div>
-    );
+const CALLOUT_STYLES: Record<
+  NonNullable<CalloutProps['type']>,
+  { label: string; bg: string; ink: string; badgeBg: string }
+> = {
+  info: {
+    label: 'INFO',
+    bg: 'bg-[var(--band-cobalt-bg)]',
+    ink: 'text-[var(--band-cobalt-ink)]',
+    badgeBg: 'bg-[#2563EB] text-white',
+  },
+  warning: {
+    label: 'WARNING',
+    bg: 'bg-[var(--band-amber-bg)]',
+    ink: 'text-[var(--band-amber-ink)]',
+    badgeBg: 'bg-[#D97706] text-white',
+  },
+  tip: {
+    label: 'PRO TIP',
+    bg: 'bg-[var(--band-mint-bg)]',
+    ink: 'text-[var(--band-mint-ink)]',
+    badgeBg: 'bg-[#0E8F6B] text-white',
+  },
+  danger: {
+    label: 'DANGER',
+    bg: 'bg-[var(--band-rose-bg)]',
+    ink: 'text-[var(--band-rose-ink)]',
+    badgeBg: 'bg-[#E11D48] text-white',
+  },
+  important: {
+    label: 'IMPORTANT',
+    bg: 'bg-[var(--band-violet-bg)]',
+    ink: 'text-[var(--band-violet-ink)]',
+    badgeBg: 'bg-[#7C3AED] text-white',
+  },
 };
 
-// MDX Components Mapping
+const Callout = ({ type = 'info', children }: CalloutProps) => {
+  const style = CALLOUT_STYLES[type] ?? CALLOUT_STYLES.info;
+
+  return (
+    <aside
+      className={`my-7 p-5 rounded-2xl border-2 border-[var(--border-ink)] shadow-[4px_4px_0_0_var(--shadow-ink)] ${style.bg}`}
+    >
+      <div className="mb-2">
+        <span
+          className={`inline-block px-2.5 py-0.5 rounded-md font-mono text-[11px] font-black tracking-wider ${style.badgeBg}`}
+        >
+          {style.label}
+        </span>
+      </div>
+      <div className={`text-sm sm:text-[15px] leading-relaxed font-medium ${style.ink} [&>p]:my-2 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0`}>
+        {children}
+      </div>
+    </aside>
+  );
+};
+
 export const MDXComponents = {
-    a: CustomLink,
-    img: CustomImage,
-    pre: CustomPre,
-    code: CustomCode,
-    Callout,
-    // Headings - Apple Typography
-    h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-        <h1
-            className="text-3xl font-semibold mt-12 mb-5 tracking-tight"
-            style={{ color: 'var(--text-primary)' }}
-            {...props}
-        />
-    ),
-    h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-        <h2
-            className="text-2xl font-semibold mt-10 mb-4 tracking-tight pb-3"
-            style={{
-                color: 'var(--text-primary)',
-                borderBottom: '1px solid var(--border-color)'
-            }}
-            {...props}
-        />
-    ),
-    h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-        <h3
-            className="text-xl font-semibold mt-8 mb-3 tracking-tight"
-            style={{ color: 'var(--text-primary)' }}
-            {...props}
-        />
-    ),
-    h4: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
-        <h4
-            className="text-lg font-semibold mt-6 mb-2 tracking-tight"
-            style={{ color: 'var(--text-primary)' }}
-            {...props}
-        />
-    ),
-    // Paragraphs and Lists
-    p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
-        <p
-            className="my-5 leading-relaxed"
-            style={{ color: 'var(--text-secondary)' }}
-            {...props}
-        />
-    ),
-    ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
-        <ul
-            className="my-5 pl-6 list-disc space-y-2"
-            style={{ color: 'var(--text-secondary)' }}
-            {...props}
-        />
-    ),
-    ol: (props: React.HTMLAttributes<HTMLOListElement>) => (
-        <ol
-            className="my-5 pl-6 list-decimal space-y-2"
-            style={{ color: 'var(--text-secondary)' }}
-            {...props}
-        />
-    ),
-    li: (props: React.HTMLAttributes<HTMLLIElement>) => (
-        <li className="leading-relaxed" {...props} />
-    ),
-    // Blockquote
-    blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
-        <blockquote
-            className="my-8 pl-5 border-l-3 italic"
-            style={{
-                borderLeftWidth: '3px',
-                borderLeftColor: 'var(--accent-blue)',
-                color: 'var(--text-tertiary)'
-            }}
-            {...props}
-        />
-    ),
-    // Divider
-    hr: () => (
-        <div className="my-12 apple-divider" />
-    ),
-    // Table
-    table: (props: React.HTMLAttributes<HTMLTableElement>) => (
-        <div className="my-8 overflow-x-auto rounded-xl" style={{ border: '1px solid var(--border-color)' }}>
-            <table className="min-w-full" {...props} />
-        </div>
-    ),
-    th: (props: React.HTMLAttributes<HTMLTableCellElement>) => (
-        <th
-            className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider"
-            style={{
-                backgroundColor: 'var(--bg-secondary)',
-                color: 'var(--text-tertiary)'
-            }}
-            {...props}
-        />
-    ),
-    td: (props: React.HTMLAttributes<HTMLTableCellElement>) => (
-        <td
-            className="px-4 py-3 text-sm"
-            style={{
-                color: 'var(--text-secondary)',
-                borderTop: '1px solid var(--border-color)'
-            }}
-            {...props}
-        />
-    ),
+  a: CustomLink,
+  img: CustomImage,
+  pre: CustomPre,
+  code: CustomCode,
+  Callout,
+  h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h1
+      className="text-3xl font-black mt-12 mb-5 tracking-tight text-[var(--text-primary)]"
+      {...props}
+    />
+  ),
+  h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h2
+      className="text-2xl font-black mt-12 mb-4 tracking-tight pb-2.5 border-b-2 border-[var(--border-ink)] text-[var(--text-primary)]"
+      {...props}
+    />
+  ),
+  h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h3
+      className="text-xl font-extrabold mt-9 mb-3 tracking-tight text-[var(--text-primary)]"
+      {...props}
+    />
+  ),
+  h4: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h4
+      className="text-lg font-bold mt-6 mb-2 text-[var(--text-primary)]"
+      {...props}
+    />
+  ),
+  p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
+    <p className="my-5 leading-[1.85] text-[var(--text-secondary)]" {...props} />
+  ),
+  ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
+    <ul
+      className="my-5 pl-6 list-disc space-y-2 text-[var(--text-secondary)] marker:text-[var(--accent-primary)]"
+      {...props}
+    />
+  ),
+  ol: (props: React.HTMLAttributes<HTMLOListElement>) => (
+    <ol
+      className="my-5 pl-6 list-decimal space-y-2 text-[var(--text-secondary)] marker:font-mono marker:font-bold"
+      {...props}
+    />
+  ),
+  li: (props: React.HTMLAttributes<HTMLLIElement>) => (
+    <li className="leading-[1.8]" {...props} />
+  ),
+  blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
+    <blockquote
+      className="my-7 pl-5 py-3 pr-4 rounded-r-xl border-l-4 border-[var(--accent-primary)] bg-[var(--bg-tertiary)] text-[var(--text-secondary)] italic"
+      {...props}
+    />
+  ),
+  hr: () => <hr className="my-10 border-t-2 border-[var(--border-ink)]/25" />,
+  table: (props: React.HTMLAttributes<HTMLTableElement>) => (
+    <div className="my-8 overflow-x-auto rounded-2xl border-2 border-[var(--border-ink)] shadow-[3px_3px_0_0_var(--shadow-ink)]">
+      <table className="min-w-full bg-[var(--bg-secondary)]" {...props} />
+    </div>
+  ),
+  th: (props: React.HTMLAttributes<HTMLTableCellElement>) => (
+    <th
+      className="px-4 py-3 text-left text-xs font-mono font-extrabold uppercase tracking-wider bg-[var(--bg-tertiary)] text-[var(--text-primary)] border-b-2 border-[var(--border-ink)]"
+      {...props}
+    />
+  ),
+  td: (props: React.HTMLAttributes<HTMLTableCellElement>) => (
+    <td
+      className="px-4 py-3 text-sm text-[var(--text-secondary)] border-t border-[var(--border-subtle)]"
+      {...props}
+    />
+  ),
 };
 
 export default MDXComponents;

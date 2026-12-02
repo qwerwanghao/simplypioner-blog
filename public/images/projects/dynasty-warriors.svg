@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#FFE8E6"/>
+  <g opacity="0.2" stroke="#881337" stroke-width="1">
+    <path d="M0 48H800M0 96H800M0 144H800M0 192H800M0 240H800M0 288H800M0 336H800M0 384H800M0 432H800"/>
+    <path d="M80 0V480M160 0V480M240 0V480M320 0V480M400 0V480M480 0V480M560 0V480M640 0V480M720 0V480"/>
+  </g>
+  <rect x="40" y="34" width="212" height="36" rx="18" fill="#14141A"/>
+  <text x="58" y="57" fill="#FB7185" font-family="ui-monospace, monospace" font-size="14" font-weight="800">ARPG · ACTION COMBAT</text>
+  <!-- Kinetic Slash Panel -->
+  <rect x="78" y="106" width="650" height="270" rx="28" fill="#14141A"/>
+  <rect x="70" y="98" width="650" height="270" rx="28" fill="#1E1B2E" stroke="#14141A" stroke-width="4"/>
+  <!-- Dynamic Battle Arc -->
+  <path d="M126 306C230 176 410 128 656 168" stroke="#F43F5E" stroke-width="14" stroke-linecap="round"/>
+  <path d="M150 328C262 214 434 170 640 202" stroke="#FBBF24" stroke-width="7" stroke-linecap="round"/>
+  <!-- Floating Damage / Performance HUD -->
+  <rect x="116" y="132" width="180" height="72" rx="14" fill="#FAF7F2" stroke="#14141A" stroke-width="3.5"/>
+  <text x="136" y="160" fill="#BE123C" font-family="ui-monospace, monospace" font-size="13" font-weight="800">COMBO FLOATING TEXT</text>
+  <text x="136" y="188" fill="#14141A" font-family="ui-monospace, monospace" font-size="20" font-weight="900">9999 CRIT!</text>
+  <rect x="444" y="244" width="236" height="86" rx="14" fill="#D9F7EA" stroke="#14141A" stroke-width="3.5"/>
+  <text x="464" y="274" fill="#094A39" font-family="ui-monospace, monospace" font-size="13" font-weight="800">OPTIMIZATION RESULT</text>
+  <text x="464" y="308" fill="#14141A" font-family="ui-monospace, monospace" font-size="18" font-weight="900">GC -70% · FPS +20%</text>
+  <text x="40" y="432" fill="#881337" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="900">真三国无双霸 · Dynasty Warriors</text>
+</svg>

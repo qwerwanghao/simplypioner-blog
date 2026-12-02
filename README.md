@@ -2,7 +2,7 @@
 
 基于 Next.js 14 + TypeScript + Tailwind CSS 构建的现代化个人博客网站。
 
-🌐 **在线预览**: [https://wanghao.dev](https://wanghao.dev)
+🌐 **在线预览**: [https://simplypioner-blog.vercel.app](https://simplypioner-blog.vercel.app)
 
 ## ✨ 特色功能
 
@@ -166,7 +166,7 @@ public class Example : MonoBehaviour
 ### 环境变量（可选）
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://wanghao.dev
+NEXT_PUBLIC_SITE_URL=https://simplypioner-blog.vercel.app
 ```
 
 ## 📄 许可证

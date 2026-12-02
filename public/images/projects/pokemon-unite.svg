@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <rect width="800" height="480" fill="#DDE9FF"/>
+  <g opacity="0.22" stroke="#1E3A8A" stroke-width="1">
+    <path d="M0 48H800M0 96H800M0 144H800M0 192H800M0 240H800M0 288H800M0 336H800M0 384H800M0 432H800"/>
+    <path d="M80 0V480M160 0V480M240 0V480M320 0V480M400 0V480M480 0V480M560 0V480M640 0V480M720 0V480"/>
+  </g>
+  <!-- Top HUD -->
+  <rect x="40" y="34" width="230" height="36" rx="18" fill="#14141A"/>
+  <text x="58" y="57" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="14" font-weight="800">MOBA 5V5 · CROSS-PLATFORM</text>
+  <rect x="598" y="34" width="162" height="36" rx="18" fill="#FAF7F2" stroke="#14141A" stroke-width="3"/>
+  <text x="618" y="57" fill="#14141A" font-family="ui-monospace, monospace" font-size="13" font-weight="800">SWITCH / MOBILE</text>
+  <!-- 5v5 Tactical Arena Board -->
+  <rect x="78" y="106" width="650" height="270" rx="28" fill="#14141A"/>
+  <rect x="70" y="98" width="650" height="270" rx="28" fill="#172554" stroke="#14141A" stroke-width="4"/>
+  <!-- Lanes & Stadium rings -->
+  <ellipse cx="395" cy="233" rx="260" ry="102" stroke="#60A5FA" stroke-width="4" stroke-dasharray="10 8"/>
+  <line x1="135" y1="233" x2="655" y2="233" stroke="#93C5FD" stroke-width="3" opacity="0.5"/>
+  <circle cx="395" cy="233" r="46" fill="#FBBF24" stroke="#14141A" stroke-width="4"/>
+  <text x="372" y="239" fill="#14141A" font-family="ui-monospace, monospace" font-size="18" font-weight="900">GOAL</text>
+  <!-- Team Goals -->
+  <circle cx="164" cy="186" r="24" fill="#A855F7" stroke="#FAF7F2" stroke-width="3"/>
+  <circle cx="164" cy="280" r="24" fill="#A855F7" stroke="#FAF7F2" stroke-width="3"/>
+  <circle cx="626" cy="186" r="24" fill="#F97316" stroke="#FAF7F2" stroke-width="3"/>
+  <circle cx="626" cy="280" r="24" fill="#F97316" stroke="#FAF7F2" stroke-width="3"/>
+  <!-- Bottom Replay / UI Module Bar -->
+  <rect x="118" y="316" width="554" height="34" rx="10" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>
+  <text x="142" y="338" fill="#34D399" font-family="ui-monospace, monospace" font-size="13" font-weight="700">REPLAY ENGINE  ·  SYSTEM UI KIT  ·  LIVEOPS  ·  10M+ DAU</text>
+  <text x="40" y="432" fill="#102B6B" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="900">宝可梦大集结 · Pokémon UNITE</text>
+</svg>

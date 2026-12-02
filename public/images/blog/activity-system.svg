@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#FFF1CC"/>
+  <g opacity="0.2" stroke="#5C3500" stroke-width="1">
+    <path d="M0 50H800M0 100H800M0 150H800M0 200H800M0 250H800M0 300H800M0 350H800M0 400H800"/>
+    <path d="M80 0V450M160 0V450M240 0V450M320 0V450M400 0V450M480 0V450M560 0V450M640 0V450M720 0V450"/>
+  </g>
+  <rect x="40" y="34" width="236" height="36" rx="18" fill="#14141A"/>
+  <text x="58" y="57" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="14" font-weight="700">ARCHITECTURE · LIVEOPS</text>
+  <!-- Modular Node Diagram -->
+  <rect x="286" y="100" width="228" height="72" rx="16" fill="#14141A"/>
+  <rect x="280" y="94" width="228" height="72" rx="16" fill="#F59E0B" stroke="#14141A" stroke-width="4"/>
+  <text x="315" y="137" fill="#14141A" font-family="ui-monospace, monospace" font-size="18" font-weight="800">ACTIVITY MANAGER</text>
+  <!-- Connectors -->
+  <path d="M394 166V214M172 214H616M172 214V250M394 214V250M616 214V250" stroke="#14141A" stroke-width="4" stroke-linecap="round"/>
+  <!-- 3 Decoupled Nodes -->
+  <rect x="78" y="256" width="196" height="96" rx="16" fill="#14141A"/>
+  <rect x="72" y="250" width="196" height="96" rx="16" fill="#FAF7F2" stroke="#14141A" stroke-width="4"/>
+  <text x="96" y="286" fill="#D97706" font-family="ui-monospace, monospace" font-size="13" font-weight="800">01 · CONFIG</text>
+  <text x="96" y="318" fill="#14141A" font-family="system-ui, sans-serif" font-size="18" font-weight="800">策划配置驱动</text>
+
+  <rect x="302" y="256" width="196" height="96" rx="16" fill="#14141A"/>
+  <rect x="296" y="250" width="196" height="96" rx="16" fill="#D9F7EA" stroke="#14141A" stroke-width="4"/>
+  <text x="320" y="286" fill="#094A39" font-family="ui-monospace, monospace" font-size="13" font-weight="800">02 · MODULE</text>
+  <text x="320" y="318" fill="#14141A" font-family="system-ui, sans-serif" font-size="18" font-weight="800">任务 / 签到 / 兑换</text>
+
+  <rect x="526" y="256" width="196" height="96" rx="16" fill="#14141A"/>
+  <rect x="520" y="250" width="196" height="96" rx="16" fill="#DDE9FF" stroke="#14141A" stroke-width="4"/>
+  <text x="544" y="286" fill="#102B6B" font-family="ui-monospace, monospace" font-size="13" font-weight="800">03 · UI VIEW</text>
+  <text x="544" y="318" fill="#14141A" font-family="system-ui, sans-serif" font-size="18" font-weight="800">表现与逻辑解耦</text>
+
+  <text x="40" y="408" fill="#5C3500" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="900">可配置化游戏运营活动系统架构</text>
+</svg>
