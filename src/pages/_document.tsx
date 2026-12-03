@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from 'next/document';
+import { DEFAULT_LANGUAGE } from '@/lib/language';
 
 const themeInitScript = `
 (function() {
@@ -16,7 +17,7 @@ const themeInitScript = `
 
 export default function Document() {
   return (
-    <Html lang="zh-CN">
+    <Html lang={DEFAULT_LANGUAGE}>
       <Head />
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

@@ -1,3 +1,4 @@
+import { useLanguage } from '@/lib/language';
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -118,34 +119,39 @@ interface CalloutProps {
 
 const CALLOUT_STYLES: Record<
   NonNullable<CalloutProps['type']>,
-  { label: string; bg: string; ink: string; badgeBg: string }
+  { label: string; chineseLabel: string; bg: string; ink: string; badgeBg: string }
 > = {
   info: {
     label: 'INFO',
+    chineseLabel: '信息',
     bg: 'bg-[var(--band-cobalt-bg)]',
     ink: 'text-[var(--band-cobalt-ink)]',
     badgeBg: 'bg-[#2563EB] text-white',
   },
   warning: {
     label: 'WARNING',
+    chineseLabel: '警告',
     bg: 'bg-[var(--band-amber-bg)]',
     ink: 'text-[var(--band-amber-ink)]',
     badgeBg: 'bg-[#D97706] text-white',
   },
   tip: {
     label: 'PRO TIP',
+    chineseLabel: '技巧',
     bg: 'bg-[var(--band-mint-bg)]',
     ink: 'text-[var(--band-mint-ink)]',
     badgeBg: 'bg-[#0E8F6B] text-white',
   },
   danger: {
     label: 'DANGER',
+    chineseLabel: '危险',
     bg: 'bg-[var(--band-rose-bg)]',
     ink: 'text-[var(--band-rose-ink)]',
     badgeBg: 'bg-[#E11D48] text-white',
   },
   important: {
     label: 'IMPORTANT',
+    chineseLabel: '重要',
     bg: 'bg-[var(--band-violet-bg)]',
     ink: 'text-[var(--band-violet-ink)]',
     badgeBg: 'bg-[#7C3AED] text-white',
@@ -153,6 +159,7 @@ const CALLOUT_STYLES: Record<
 };
 
 const Callout = ({ type = 'info', children }: CalloutProps) => {
+  const { language, t } = useLanguage();
   const style = CALLOUT_STYLES[type] ?? CALLOUT_STYLES.info;
 
   return (
@@ -161,9 +168,10 @@ const Callout = ({ type = 'info', children }: CalloutProps) => {
     >
       <div className="mb-2">
         <span
+          lang={language}
           className={`inline-block px-2.5 py-0.5 rounded-md font-mono text-[11px] font-black tracking-wider ${style.badgeBg}`}
         >
-          {style.label}
+          {t(style.label, style.chineseLabel)}
         </span>
       </div>
       <div className={`text-sm sm:text-[15px] leading-relaxed font-medium ${style.ink} [&>p]:my-2 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0`}>

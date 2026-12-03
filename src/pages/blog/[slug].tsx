@@ -1,3 +1,4 @@
+import { formatReadingTime, useLanguage } from '@/lib/language';
 import React, { useEffect, useState } from 'react';
 import { GetStaticPaths } from 'next';
 import Link from 'next/link';
@@ -27,6 +28,7 @@ interface PostPageProps {
 }
 
 const PostPage = ({ meta, source, headings, prevPost, nextPost }: PostPageProps) => {
+  const { t } = useLanguage();
   const [readProgress, setReadProgress] = useState(0);
   const [coverFailed, setCoverFailed] = useState(false);
   const [mobileTocOpen, setMobileTocOpen] = useState(false);
@@ -57,7 +59,7 @@ const PostPage = ({ meta, source, headings, prevPost, nextPost }: PostPageProps)
 
   return (
     <Layout
-      title={`${meta.title} | 王浩 · SimplyPioner`}
+      title={meta.title}
       description={meta.excerpt}
       ogImage={showCover ? meta.coverImage : undefined}
       ogType="article"
@@ -83,37 +85,37 @@ const PostPage = ({ meta, source, headings, prevPost, nextPost }: PostPageProps)
               href="/blog"
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)] text-xs font-mono font-extrabold text-[var(--text-primary)] shadow-[2px_2px_0_0_var(--shadow-ink)] hover:-translate-y-0.5 transition-transform"
             >
-              <span>← 返回博客列表</span>
+              <span>{t('← Back to blog', '← 返回博客列表')}</span>
             </Link>
           </div>
 
           <div className="flex flex-wrap gap-2 mb-4">
             {meta.tags.map((tag) => (
-              <span key={tag} className="arcade-chip">
+              <span lang={meta.language} key={tag} className="arcade-chip">
                 #{tag}
               </span>
             ))}
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight leading-[1.2] text-[var(--text-primary)] mb-5">
+          <h1 lang={meta.language} className="text-3xl sm:text-4xl lg:text-[2.6rem] font-black tracking-tight leading-[1.2] text-[var(--text-primary)] mb-5">
             {meta.title}
           </h1>
 
-          <p className="text-sm sm:text-base text-[var(--text-primary)]/80 leading-relaxed max-w-3xl mb-6">
+          <p lang={meta.language} className="text-sm sm:text-base text-[var(--text-primary)]/80 leading-relaxed max-w-3xl mb-6">
             {meta.excerpt}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 font-mono text-xs font-bold text-[var(--band-mint-ink)]">
             <span className="px-3 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)] text-[var(--text-primary)]">
-              DATE: {meta.date}
+              {t('DATE', '日期')}: <time dateTime={meta.date}>{meta.date}</time>
             </span>
             {meta.readingTime && (
               <span className="px-3 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[#14141A] text-[#34D399]">
-                READ: {meta.readingTime}
+                {formatReadingTime(meta.readingTime, t)}
               </span>
             )}
             <span className="px-3 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)] text-[var(--text-primary)]">
-              AUTHOR: 王浩
+              {t('AUTHOR: Wang Hao', '作者：王浩')}
             </span>
           </div>
         </div>
@@ -129,6 +131,7 @@ const PostPage = ({ meta, source, headings, prevPost, nextPost }: PostPageProps)
               <img
                 src={meta.coverImage}
                 alt={meta.title}
+                lang={meta.language}
                 onError={() => setCoverFailed(true)}
                 className="w-full max-h-[420px] object-cover block"
               />
@@ -142,18 +145,20 @@ const PostPage = ({ meta, source, headings, prevPost, nextPost }: PostPageProps)
                 <button
                   type="button"
                   onClick={() => setMobileTocOpen((prev) => !prev)}
+                  aria-expanded={mobileTocOpen}
                   className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-black text-[var(--text-primary)] bg-[var(--bg-tertiary)]"
                 >
-                  <span className="font-mono">目录大纲 ({headings.length})</span>
-                  <span>{mobileTocOpen ? '▲ 收起' : '▼ 展开'}</span>
+                  <span className="font-mono">{t(`Contents (${headings.length})`, `目录大纲 (${headings.length})`)}</span>
+                  <span>{mobileTocOpen ? t('▲ Collapse', '▲ 收起') : t('▼ Expand', '▼ 展开')}</span>
                 </button>
                 {mobileTocOpen && (
-                  <nav aria-label="文章目录" className="p-4 border-t-2 border-[var(--border-ink)]">
+                  <nav aria-label={t('Table of contents', '文章目录')} className="p-4 border-t-2 border-[var(--border-ink)]">
                     <ul className="space-y-2 text-sm">
                       {headings.map((h) => (
                         <li key={h.id} className={h.level === 3 ? 'pl-4' : ''}>
                           <a
                             href={`#${h.id}`}
+                            lang={meta.language}
                             onClick={() => setMobileTocOpen(false)}
                             className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors block py-0.5"
                           >
@@ -172,7 +177,7 @@ const PostPage = ({ meta, source, headings, prevPost, nextPost }: PostPageProps)
             {/* Main Prose Column */}
             <div className="xl:col-span-8 xl:col-start-2 min-w-0">
               <div className="arcade-card p-6 sm:p-10 bg-[var(--bg-secondary)]">
-                <div className="studio-prose">
+                <div lang={meta.language} className="studio-prose">
                   <MDXRemote {...source} components={MDXComponents} />
                 </div>
               </div>
@@ -185,9 +190,9 @@ const PostPage = ({ meta, source, headings, prevPost, nextPost }: PostPageProps)
                     className="arcade-card arcade-card-interactive p-5 block"
                   >
                     <span className="font-mono text-[11px] font-bold text-[var(--text-tertiary)] block mb-1">
-                      ← 上一篇
+                      {t('← Previous post', '← 上一篇')}
                     </span>
-                    <span className="font-extrabold text-sm text-[var(--text-primary)] line-clamp-2">
+                    <span lang={prevPost.language} className="font-extrabold text-sm text-[var(--text-primary)] line-clamp-2">
                       {prevPost.title}
                     </span>
                   </Link>
@@ -201,9 +206,9 @@ const PostPage = ({ meta, source, headings, prevPost, nextPost }: PostPageProps)
                     className="arcade-card arcade-card-interactive p-5 block sm:text-right"
                   >
                     <span className="font-mono text-[11px] font-bold text-[var(--text-tertiary)] block mb-1">
-                      下一篇 →
+                      {t('Next post →', '下一篇 →')}
                     </span>
-                    <span className="font-extrabold text-sm text-[var(--text-primary)] line-clamp-2">
+                    <span lang={nextPost.language} className="font-extrabold text-sm text-[var(--text-primary)] line-clamp-2">
                       {nextPost.title}
                     </span>
                   </Link>
@@ -219,14 +224,15 @@ const PostPage = ({ meta, source, headings, prevPost, nextPost }: PostPageProps)
               <aside className="hidden xl:block xl:col-span-3 sticky top-24">
                 <div className="arcade-card p-5 bg-[var(--bg-secondary)]">
                   <p className="font-mono text-xs font-black uppercase tracking-widest text-[var(--accent-primary)] mb-3 pb-2 border-b border-[var(--border-subtle)]">
-                    TABLE OF CONTENTS
+                    {t('TABLE OF CONTENTS', '文章目录')}
                   </p>
-                  <nav aria-label="文章目录">
+                  <nav aria-label={t('Table of contents', '文章目录')}>
                     <ul className="space-y-2 text-xs leading-relaxed max-h-[65vh] overflow-y-auto pr-1">
                       {headings.map((h) => (
                         <li key={h.id} className={h.level === 3 ? 'pl-3.5' : ''}>
                           <a
                             href={`#${h.id}`}
+                            lang={meta.language}
                             className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors block py-0.5"
                           >
                             {h.text}

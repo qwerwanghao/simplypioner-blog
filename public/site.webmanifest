@@ -1,7 +1,8 @@
 {
-  "name": "王浩 · SimplyPioner | 游戏开发作品集与技术博客",
+  "name": "Wang Hao · SimplyPioner | Game Development Portfolio and Blog",
+  "lang": "en",
   "short_name": "SimplyPioner",
-  "description": "Unity3D 高级客户端工程师王浩的作品集与游戏开发技术博客",
+  "description": "Wang Hao’s Unity3D game development portfolio and technical blog",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FAF7F2",

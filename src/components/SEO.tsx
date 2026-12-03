@@ -1,6 +1,7 @@
 import React from 'react';
 import Head from 'next/head';
-import { SITE_META, SITE_URL } from '@/lib/siteConfig';
+import { useLanguage } from '@/lib/language';
+import { getSiteCopy, SITE_META, SITE_URL } from '@/lib/siteConfig';
 
 interface SEOProps {
   title?: string;
@@ -15,19 +16,21 @@ interface SEOProps {
 }
 
 const SEO = ({
-  title = SITE_META.name,
-  description = SITE_META.defaultDescription,
-  keywords = SITE_META.defaultKeywords,
+  title,
+  description,
+  keywords,
   ogImage = SITE_META.ogImage,
   ogType = 'website',
   canonicalPath,
   publishedTime,
   modifiedTime,
-  author = SITE_META.author,
+  author,
 }: SEOProps) => {
-  const fullTitle = title.includes(SITE_META.shortName) || title === SITE_META.name
-    ? title
-    : `${title} | ${SITE_META.name}`;
+  const { t } = useLanguage();
+  const site = getSiteCopy(t);
+  const fullTitle = title ? `${title} | ${site.name}` : site.name;
+  const pageDescription = description ?? site.defaultDescription;
+  const pageAuthor = author ?? site.author;
   const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
   const canonicalUrl = canonicalPath
     ? `${SITE_URL}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`
@@ -36,9 +39,9 @@ const SEO = ({
   return (
     <Head>
       <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      <meta name="keywords" content={keywords} />
-      <meta name="author" content={author} />
+      <meta name="description" content={pageDescription} />
+      <meta name="keywords" content={keywords ?? site.defaultKeywords} />
+      <meta name="author" content={pageAuthor} />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta charSet="utf-8" />
 
@@ -47,16 +50,16 @@ const SEO = ({
       {/* Open Graph */}
       <meta property="og:type" content={ogType} />
       <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
+      <meta property="og:description" content={pageDescription} />
       <meta property="og:image" content={fullOgImage} />
-      <meta property="og:site_name" content={SITE_META.name} />
-      <meta property="og:locale" content="zh_CN" />
+      <meta property="og:site_name" content={site.name} />
+      <meta property="og:locale" content={t('en_US', 'zh_CN')} />
       {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:description" content={pageDescription} />
       <meta name="twitter:image" content={fullOgImage} />
 
       {/* Article Meta */}
@@ -66,8 +69,8 @@ const SEO = ({
       {ogType === 'article' && modifiedTime && (
         <meta property="article:modified_time" content={modifiedTime} />
       )}
-      {ogType === 'article' && author && (
-        <meta property="article:author" content={author} />
+      {ogType === 'article' && pageAuthor && (
+        <meta property="article:author" content={pageAuthor} />
       )}
 
       {/* Icons & Manifest (all exist in /public) */}
@@ -88,10 +91,10 @@ const SEO = ({
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'Person',
-            name: SITE_META.author,
+            name: site.author,
             alternateName: SITE_META.shortName,
             url: SITE_URL,
-            jobTitle: SITE_META.role,
+            jobTitle: site.role,
             email: SITE_META.email,
             sameAs: [SITE_META.githubUrl],
             knowsAbout: [

@@ -1,25 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+<svg id="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <style>
+    .zh, svg:target .en { display: none; }
+    svg:target .zh { display: inline; }
+  </style>
   <rect width="800" height="480" fill="#FFF1CC"/>
   <g opacity="0.22" stroke="#5C3500" stroke-width="1">
     <path d="M0 48H800M0 96H800M0 144H800M0 192H800M0 240H800M0 288H800M0 336H800M0 384H800M0 432H800"/>
     <path d="M80 0V480M160 0V480M240 0V480M320 0V480M400 0V480M480 0V480M560 0V480M640 0V480M720 0V480"/>
   </g>
   <rect x="40" y="34" width="232" height="36" rx="18" fill="#14141A"/>
-  <text x="58" y="57" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="14" font-weight="800">UNITY EDITOR · DIAGNOSTICS</text>
+  <text x="58" y="57" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="14" font-weight="800"><tspan class="en">UNITY EDITOR · DIAGNOSTICS</tspan><tspan class="zh">UNITY EDITOR · 资产诊断</tspan></text>
   <!-- Animator State Machine -->
   <rect x="78" y="106" width="650" height="270" rx="28" fill="#14141A"/>
   <rect x="70" y="98" width="650" height="270" rx="28" fill="#161925" stroke="#14141A" stroke-width="4"/>
   <!-- Nodes -->
   <rect x="108" y="148" width="136" height="58" rx="12" fill="#34D399" stroke="#FAF7F2" stroke-width="3"/>
-  <text x="136" y="182" fill="#14141A" font-family="ui-monospace, monospace" font-size="15" font-weight="900">IDLE [OK]</text>
+  <text x="136" y="182" fill="#14141A" font-family="ui-monospace, monospace" font-size="15" font-weight="900"><tspan class="en">IDLE [OK]</tspan><tspan class="zh">待机 [正常]</tspan></text>
   <rect x="316" y="148" width="164" height="58" rx="12" fill="#FBBF24" stroke="#FAF7F2" stroke-width="3"/>
-  <text x="340" y="182" fill="#14141A" font-family="ui-monospace, monospace" font-size="15" font-weight="900">ATTACK [FIX]</text>
+  <text x="340" y="182" fill="#14141A" font-family="ui-monospace, monospace" font-size="15" font-weight="900"><tspan class="en">ATTACK [FIX]</tspan><tspan class="zh">攻击 [需修复]</tspan></text>
   <rect x="548" y="148" width="136" height="58" rx="12" fill="#60A5FA" stroke="#FAF7F2" stroke-width="3"/>
-  <text x="572" y="182" fill="#14141A" font-family="ui-monospace, monospace" font-size="15" font-weight="900">BLEND [OK]</text>
+  <text x="572" y="182" fill="#14141A" font-family="ui-monospace, monospace" font-size="15" font-weight="900"><tspan class="en">BLEND [OK]</tspan><tspan class="zh">混合 [正常]</tspan></text>
   <path d="M244 177H316M480 177H548" stroke="#FAF7F2" stroke-width="4" stroke-linecap="round"/>
   <!-- Scan Console -->
   <rect x="108" y="242" width="576" height="90" rx="14" fill="#0E1017" stroke="#343A52" stroke-width="2.5"/>
-  <text x="130" y="274" fill="#34D399" font-family="ui-monospace, monospace" font-size="14" font-weight="700">[SCAN] 1,420 Prefabs Verified · 0 Missing Clips</text>
-  <text x="130" y="306" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="14" font-weight="700">[AUTO-FIX] Cleaned 18 Redundant Animator Params</text>
-  <text x="40" y="432" fill="#5C3500" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="900">Unity 动画资产自动检查工具</text>
+  <text x="130" y="274" fill="#34D399" font-family="ui-monospace, monospace" font-size="14" font-weight="700"><tspan class="en">[SCAN] 1,420 Prefabs Verified · 0 Missing Clips</tspan><tspan class="zh">[扫描] 已检查 1,420 个预制体 · 缺失片段 0 个</tspan></text>
+  <text x="130" y="306" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="14" font-weight="700"><tspan class="en">[AUTO-FIX] Cleaned 18 Redundant Animator Params</tspan><tspan class="zh">[自动修复] 已清理 18 个冗余 Animator 参数</tspan></text>
+  <text x="40" y="432" fill="#5C3500" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="900"><tspan class="en">Unity Animation Asset Validator</tspan><tspan class="zh">Unity 动画资产自动检查工具</tspan></text>
 </svg>

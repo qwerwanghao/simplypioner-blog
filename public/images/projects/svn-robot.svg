@@ -1,11 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+<svg id="zh-CN" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <style>
+    .zh, svg:target .en { display: none; }
+    svg:target .zh { display: inline; }
+  </style>
   <rect width="800" height="480" fill="#D9F7EA"/>
   <g opacity="0.22" stroke="#094A39" stroke-width="1">
     <path d="M0 48H800M0 96H800M0 144H800M0 192H800M0 240H800M0 288H800M0 336H800M0 384H800M0 432H800"/>
     <path d="M80 0V480M160 0V480M240 0V480M320 0V480M400 0V480M480 0V480M560 0V480M640 0V480M720 0V480"/>
   </g>
   <rect x="40" y="34" width="214" height="36" rx="18" fill="#14141A"/>
-  <text x="58" y="57" fill="#34D399" font-family="ui-monospace, monospace" font-size="14" font-weight="800">DEVOPS · PYTHON BOT</text>
+  <text x="58" y="57" fill="#34D399" font-family="ui-monospace, monospace" font-size="14" font-weight="800"><tspan class="en">DEVOPS · PYTHON BOT</tspan><tspan class="zh">DEVOPS · PYTHON 机器人</tspan></text>
   <!-- Branch Merge Graph -->
   <rect x="78" y="106" width="650" height="270" rx="28" fill="#14141A"/>
   <rect x="70" y="98" width="650" height="270" rx="28" fill="#FAF7F2" stroke="#14141A" stroke-width="4"/>
@@ -18,7 +22,7 @@
   <circle cx="365" cy="289" r="14" fill="#FBBF24" stroke="#14141A" stroke-width="4"/>
   <circle cx="480" cy="232" r="16" fill="#10B981" stroke="#14141A" stroke-width="4"/>
   <rect x="520" y="196" width="154" height="72" rx="14" fill="#14141A"/>
-  <text x="542" y="226" fill="#34D399" font-family="ui-monospace, monospace" font-size="13" font-weight="800">AUTO MERGE</text>
-  <text x="542" y="252" fill="#FAF7F2" font-family="ui-monospace, monospace" font-size="15" font-weight="800">0 CONFLICTS</text>
-  <text x="40" y="432" fill="#094A39" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="900">SVN 多分支自动化合线机器人</text>
+  <text x="542" y="226" fill="#34D399" font-family="ui-monospace, monospace" font-size="13" font-weight="800"><tspan class="en">AUTO MERGE</tspan><tspan class="zh">自动合线</tspan></text>
+  <text x="542" y="252" fill="#FAF7F2" font-family="ui-monospace, monospace" font-size="15" font-weight="800"><tspan class="en">0 CONFLICTS</tspan><tspan class="zh">0 个冲突</tspan></text>
+  <text x="40" y="432" fill="#094A39" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="900"><tspan class="en">SVN Branch Merge Bot</tspan><tspan class="zh">SVN 多分支自动化合线机器人</tspan></text>
 </svg>

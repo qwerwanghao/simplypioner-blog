@@ -1,6 +1,7 @@
 import React from 'react';
 import type { AppProps } from 'next/app';
 import { Inter, Roboto_Mono } from 'next/font/google';
+import { LanguageProvider } from '@/lib/language';
 import '../styles/globals.css';
 // 代码高亮主题
 import 'highlight.js/styles/github-dark.css';
@@ -19,9 +20,11 @@ const robotoMono = Roboto_Mono({
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
-    <main className={`${inter.variable} ${robotoMono.variable} font-sans`}>
-      <Component {...pageProps} />
-    </main>
+    <LanguageProvider>
+      <main className={`${inter.variable} ${robotoMono.variable} font-sans`}>
+        <Component {...pageProps} />
+      </main>
+    </LanguageProvider>
   );
 }
 

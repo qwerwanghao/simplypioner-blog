@@ -1,31 +1,34 @@
+import { useLanguage } from '@/lib/language';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Layout from '@/components/Layout';
 import ProjectCard from '@/components/ProjectCard';
-import { PROJECTS, ProjectCategory } from '@/data/portfolio';
+import { getProjects, ProjectCategory } from '@/data/portfolio';
 
 type FilterKey = 'all' | ProjectCategory;
 
-const FILTERS: { key: FilterKey; label: string; code: string }[] = [
-  { key: 'all', label: '全部作品', code: 'ALL' },
-  { key: 'game', label: '商业游戏', code: 'GAME' },
-  { key: 'tool', label: '工程工具', code: 'TOOL' },
-  { key: 'web', label: 'Web 作品', code: 'WEB' },
-];
-
 const ProjectsPage = () => {
+  const { t } = useLanguage();
+  const filters: { key: FilterKey; label: string; code: string }[] = [
+    { key: 'all', label: t('All projects', '全部作品'), code: 'ALL' },
+    { key: 'game', label: t('Commercial games', '商业游戏'), code: 'GAME' },
+    { key: 'tool', label: t('Engineering tools', '工程工具'), code: 'TOOL' },
+    { key: 'web', label: t('Web projects', 'Web 作品'), code: 'WEB' },
+  ];
+
+  const projects = getProjects(t);
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
 
   const visibleProjects =
     activeFilter === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeFilter);
+      ? projects
+      : projects.filter((project) => project.category === activeFilter);
 
   return (
     <Layout
-      title="作品集 | 王浩 · SimplyPioner"
-      description="王浩参与研发的商业游戏项目（宝可梦大集结、真三国无双霸）与自研 Unity/DevOps 工具展示"
+      title={t('Portfolio', '作品集')}
+      description={t('Game projects Wang Hao helped develop, including Pokémon UNITE and Dynasty Warriors: Overlords, plus original Unity and DevOps tools.', '王浩参与研发的商业游戏项目（宝可梦大集结、真三国无双霸）与自研 Unity/DevOps 工具展示')}
       canonicalPath="/projects"
     >
       {/* Header Band */}
@@ -37,22 +40,22 @@ const ProjectsPage = () => {
             transition={{ duration: 0.4 }}
             className="max-w-3xl space-y-4"
           >
-            <span className="arcade-kicker">PORTFOLIO ARCHIVE · {PROJECTS.length} CARTRIDGES</span>
+            <span className="arcade-kicker">{t(`PORTFOLIO ARCHIVE · ${projects.length} PROJECTS`, `作品档案 · ${projects.length} 个项目`)}</span>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-[var(--band-amber-ink)]">
-              游戏研发作品集与自研工具库
+              {t('Game Development Portfolio and Tools', '游戏研发作品集与自研工具库')}
             </h1>
             <p className="text-base sm:text-lg text-[var(--text-primary)]/85 leading-relaxed">
-              从千万级 DAU 跨平台 MOBA、高密度同屏动作 ARPG，到为团队节省 200+ 人天的自动化质检与合线工具。每张卡片均可展开查看架构亮点与具体贡献。
+              {t('From a cross-platform MOBA with 10M daily players and a high-density action RPG to asset validation and merge tools that saved over 200 person-days. Expand each project to see its architecture and my contributions.', '从千万级 DAU 跨平台 MOBA、高密度同屏动作 ARPG，到为团队节省 200+ 人天的自动化质检与合线工具。每张卡片均可展开查看架构亮点与具体贡献。')}
             </p>
           </motion.div>
 
           {/* Category Filter Bar */}
-          <div className="mt-8 flex flex-wrap gap-2.5" role="tablist" aria-label="项目分类筛选">
-            {FILTERS.map((filter) => {
+          <div className="mt-8 flex flex-wrap gap-2.5" role="tablist" aria-label={t('Filter projects by category', '项目分类筛选')}>
+            {filters.map((filter) => {
               const count =
                 filter.key === 'all'
-                  ? PROJECTS.length
-                  : PROJECTS.filter((p) => p.category === filter.key).length;
+                  ? projects.length
+                  : projects.filter((p) => p.category === filter.key).length;
               const isActive = activeFilter === filter.key;
               return (
                 <button
@@ -93,18 +96,18 @@ const ProjectsPage = () => {
           <div className="mt-14 arcade-card p-6 sm:p-8 bg-[var(--band-mint-bg)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h2 className="text-xl font-black text-[var(--band-mint-ink)]">
-                想深入了解这些项目背后的技术复盘？
+                {t('Want to dig into the engineering behind these projects?', '想深入了解这些项目背后的技术复盘？')}
               </h2>
               <p className="text-sm text-[var(--text-primary)]/80 mt-1">
-                我在技术博客中详细拆解了 Unity Profiler 优化、UGUI 合批与活动系统架构实战。
+                {t('On the blog, I break down Unity Profiler optimization, UGUI batching, and how I built live-event systems.', '我在技术博客中详细拆解了 Unity Profiler 优化、UGUI 合批与活动系统架构实战。')}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link href="/blog" className="arcade-btn arcade-btn-primary">
-                阅读技术复盘 →
+                {t('Read the technical write-ups →', '阅读技术复盘 →')}
               </Link>
               <Link href="/contact" className="arcade-btn arcade-btn-secondary">
-                联系交流
+                {t('Get in touch', '联系交流')}
               </Link>
             </div>
           </div>

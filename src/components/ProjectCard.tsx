@@ -1,3 +1,4 @@
+import { useLanguage } from '@/lib/language';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -33,6 +34,7 @@ const ACCENT_MAP: Record<ProjectItem['accentColor'], { badge: string; bar: strin
 };
 
 const ProjectCard = ({ project, defaultExpanded = false }: ProjectCardProps) => {
+  const { t } = useLanguage();
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [imgFailed, setImgFailed] = useState(false);
   const accent = ACCENT_MAP[project.accentColor];
@@ -97,10 +99,10 @@ const ProjectCard = ({ project, defaultExpanded = false }: ProjectCardProps) => 
               key={metric.label}
               className="p-2.5 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-tertiary)] text-center"
             >
-              <p className="font-mono text-xs sm:text-sm font-black text-[var(--text-primary)] leading-tight">
+              <p className="font-mono text-xs sm:text-sm font-black text-[var(--text-primary)] leading-tight break-words">
                 {metric.value}
               </p>
-              <p className="text-[11px] text-[var(--text-tertiary)] mt-1 leading-tight">
+              <p className="text-[11px] text-[var(--text-tertiary)] mt-1 leading-tight break-words">
                 {metric.label}
               </p>
             </div>
@@ -132,7 +134,7 @@ const ProjectCard = ({ project, defaultExpanded = false }: ProjectCardProps) => 
               <div className="p-4 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-tertiary)] space-y-3">
                 <div>
                   <h4 className="font-mono text-xs font-extrabold uppercase tracking-wider text-[var(--text-primary)] mb-2">
-                    CORE CONTRIBUTIONS
+                    {t('CORE CONTRIBUTIONS', '核心贡献')}
                   </h4>
                   <ul className="space-y-1.5 text-sm text-[var(--text-secondary)]">
                     {project.highlights.map((item) => (
@@ -144,7 +146,7 @@ const ProjectCard = ({ project, defaultExpanded = false }: ProjectCardProps) => 
                   </ul>
                 </div>
                 <div className="pt-2.5 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] leading-relaxed">
-                  <strong className="text-[var(--text-primary)]">架构思考：</strong>
+                  <strong className="text-[var(--text-primary)]">{t('Architecture notes: ', '架构思考：')}</strong>
                   {project.architectureNote}
                 </div>
               </div>
@@ -156,10 +158,11 @@ const ProjectCard = ({ project, defaultExpanded = false }: ProjectCardProps) => 
         <div className="mt-auto pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
+            aria-expanded={expanded}
             onClick={() => setExpanded((prev) => !prev)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-primary)] text-xs font-extrabold text-[var(--text-primary)] shadow-[2px_2px_0_0_var(--shadow-ink)] hover:-translate-y-0.5 transition-transform"
           >
-            {expanded ? '收起技术细节' : '展开技术亮点'}
+            {expanded ? t('Hide technical details', '收起技术细节') : t('Show technical details', '展开技术亮点')}
             <svg
               className={`w-3.5 h-3.5 transition-transform ${expanded ? 'rotate-180' : ''}`}
               fill="none"
@@ -180,7 +183,7 @@ const ProjectCard = ({ project, defaultExpanded = false }: ProjectCardProps) => 
                 aria-label={`${project.title} GitHub`}
               >
                 <FiGithub className="w-3.5 h-3.5" />
-                <span>源码</span>
+                <span>{t('Source', '源码')}</span>
               </a>
             )}
             {project.liveUrl &&
@@ -189,7 +192,7 @@ const ProjectCard = ({ project, defaultExpanded = false }: ProjectCardProps) => 
                   href={project.liveUrl}
                   className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border-2 border-[var(--border-ink)] bg-[#14141A] text-[#FAF7F2] dark:bg-[#34D399] dark:text-[#0B1914] text-xs font-bold"
                 >
-                  <span>访问</span>
+                  <span>{t('Visit', '访问')}</span>
                   <FiExternalLink className="w-3.5 h-3.5" />
                 </Link>
               ) : (
@@ -199,7 +202,7 @@ const ProjectCard = ({ project, defaultExpanded = false }: ProjectCardProps) => 
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border-2 border-[var(--border-ink)] bg-[#14141A] text-[#FAF7F2] dark:bg-[#34D399] dark:text-[#0B1914] text-xs font-bold"
                 >
-                  <span>官网</span>
+                  <span>{t('Official website', '官网')}</span>
                   <FiExternalLink className="w-3.5 h-3.5" />
                 </a>
               ))}
