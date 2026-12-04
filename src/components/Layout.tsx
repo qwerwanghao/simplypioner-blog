@@ -3,7 +3,6 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import BackToTop from './BackToTop';
 import SEO from './SEO';
-import { SITE_META } from '@/lib/siteConfig';
 
 export interface LayoutProps {
   children: React.ReactNode;
@@ -17,8 +16,8 @@ export interface LayoutProps {
 
 const Layout = ({
   children,
-  title = SITE_META.name,
-  description = SITE_META.defaultDescription,
+  title,
+  description,
   ogImage,
   ogType,
   canonicalPath,

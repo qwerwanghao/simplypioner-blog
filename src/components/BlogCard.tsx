@@ -1,3 +1,4 @@
+import { formatReadingTime, useLanguage } from '@/lib/language';
 import React, { useState } from 'react';
 import Link from 'next/link';
 
@@ -5,6 +6,7 @@ export interface BlogCardProps {
   title: string;
   excerpt: string;
   slug: string;
+  language: string;
   coverImage?: string;
   date: string;
   readingTime: string;
@@ -12,10 +14,10 @@ export interface BlogCardProps {
 }
 
 const FALLBACK_STYLES = [
-  { bg: 'bg-[var(--band-mint-bg)]', ink: 'text-[var(--band-mint-ink)]', code: 'DEV LOG' },
-  { bg: 'bg-[var(--band-cobalt-bg)]', ink: 'text-[var(--band-cobalt-ink)]', code: 'ENGINE' },
-  { bg: 'bg-[var(--band-amber-bg)]', ink: 'text-[var(--band-amber-ink)]', code: 'DESIGN' },
-  { bg: 'bg-[var(--band-rose-bg)]', ink: 'text-[var(--band-rose-ink)]', code: 'SYSTEM' },
+  { bg: 'bg-[var(--band-mint-bg)]', ink: 'text-[var(--band-mint-ink)]', code: 'DEV LOG', chineseCode: '研发日志' },
+  { bg: 'bg-[var(--band-cobalt-bg)]', ink: 'text-[var(--band-cobalt-ink)]', code: 'ENGINE', chineseCode: '引擎' },
+  { bg: 'bg-[var(--band-amber-bg)]', ink: 'text-[var(--band-amber-ink)]', code: 'DESIGN', chineseCode: '设计' },
+  { bg: 'bg-[var(--band-rose-bg)]', ink: 'text-[var(--band-rose-ink)]', code: 'SYSTEM', chineseCode: '系统' },
 ];
 
 function getFallbackTheme(slug: string) {
@@ -30,11 +32,13 @@ const BlogCard = ({
   title,
   excerpt,
   slug,
+  language,
   coverImage,
   date,
   readingTime,
   tags,
 }: BlogCardProps) => {
+  const { t } = useLanguage();
   const [imgFailed, setImgFailed] = useState(false);
   const showImage = Boolean(coverImage && coverImage.trim().length > 0 && !imgFailed);
   const fallback = getFallbackTheme(slug);
@@ -53,6 +57,7 @@ const BlogCard = ({
             <img
               src={coverImage}
               alt={title}
+              lang={language}
               decoding="async"
               onError={() => setImgFailed(true)}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -61,22 +66,22 @@ const BlogCard = ({
             <div className={`w-full h-full p-5 flex flex-col justify-between ${fallback.ink}`}>
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-1 rounded-md border-2 border-current font-mono text-[11px] font-extrabold tracking-widest">
-                  {fallback.code}
+                  {t(fallback.code, fallback.chineseCode)}
                 </span>
                 <span className="font-mono text-xs font-bold opacity-75">MDX</span>
               </div>
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest opacity-70 mb-1">
-                  {tags[0] || 'ARTICLE'}
+                  {tags[0] ? <span lang={language}>{tags[0]}</span> : t('ARTICLE', '文章')}
                 </p>
-                <p className="font-black text-lg leading-snug line-clamp-2">{title}</p>
+                <p lang={language} className="font-black text-lg leading-snug line-clamp-2">{title}</p>
               </div>
             </div>
           )}
 
           {readingTime && (
             <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[#14141A] text-[#FAF7F2] font-mono text-[11px] font-bold">
-              {readingTime}
+              {formatReadingTime(readingTime, t)}
             </span>
           )}
         </div>
@@ -87,6 +92,7 @@ const BlogCard = ({
             {tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
+                lang={language}
                 className="px-2.5 py-0.5 rounded-md border border-[var(--border-ink)]/60 bg-[var(--bg-tertiary)] text-[var(--text-primary)] font-mono text-[11px] font-semibold"
               >
                 #{tag}
@@ -94,18 +100,18 @@ const BlogCard = ({
             ))}
           </div>
 
-          <h3 className="text-lg font-extrabold text-[var(--text-primary)] mb-2 line-clamp-2 leading-snug group-hover:text-[var(--accent-primary)] transition-colors">
+          <h3 lang={language} className="text-lg font-extrabold text-[var(--text-primary)] mb-2 line-clamp-2 leading-snug group-hover:text-[var(--accent-primary)] transition-colors">
             {title}
           </h3>
 
-          <p className="text-sm text-[var(--text-secondary)] line-clamp-3 mb-5 flex-1 leading-relaxed">
+          <p lang={language} className="text-sm text-[var(--text-secondary)] line-clamp-3 mb-5 flex-1 leading-relaxed">
             {excerpt}
           </p>
 
           <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-mono text-[var(--text-tertiary)]">
-            <span>{date}</span>
+            <time dateTime={date}>{date}</time>
             <span className="inline-flex items-center gap-1 font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-              READ POST
+              {t('READ POST', '阅读文章')}
               <svg
                 className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1"
                 fill="none"

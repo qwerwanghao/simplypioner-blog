@@ -25,7 +25,7 @@ const SkillBar = ({ name, level, code, note, accent = 'emerald' }: SkillBarProps
               {code}
             </span>
           )}
-          <span className="text-sm font-bold text-[var(--text-primary)] truncate">{name}</span>
+          <span className="text-sm font-bold text-[var(--text-primary)] break-words min-w-0">{name}</span>
         </div>
         <span className="font-mono text-xs font-black text-[var(--text-secondary)] shrink-0">
           LV.{level}

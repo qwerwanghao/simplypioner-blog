@@ -1,17 +1,20 @@
+import { useLanguage } from '@/lib/language';
 import React from 'react';
 import Link from 'next/link';
-import { SITE_META } from '@/lib/siteConfig';
+import { getSiteCopy, SITE_META } from '@/lib/siteConfig';
 
 const Footer = () => {
+  const { t } = useLanguage();
+  const site = getSiteCopy(t);
   const currentYear = new Date().getFullYear();
 
   const navLinks = [
-    { label: '首页', href: '/' },
-    { label: '作品集', href: '/projects' },
-    { label: '技术博客', href: '/blog' },
-    { label: '技能树', href: '/skills' },
-    { label: '关于我', href: '/about' },
-    { label: '联系我', href: '/contact' },
+    { label: t('Home', '首页'), href: '/' },
+    { label: t('Projects', '作品集'), href: '/projects' },
+    { label: t('Technical blog', '技术博客'), href: '/blog' },
+    { label: t('Skills', '技能树'), href: '/skills' },
+    { label: t('About', '关于我'), href: '/about' },
+    { label: t('Contact', '联系我'), href: '/contact' },
   ];
 
   return (
@@ -29,20 +32,20 @@ const Footer = () => {
               </span>
               <div>
                 <p className="font-black text-lg tracking-tight leading-none">
-                  {SITE_META.author} · {SITE_META.shortName}
+                  {site.author} · {SITE_META.shortName}
                 </p>
-                <p className="font-mono text-xs text-[#34D399] mt-1">{SITE_META.role}</p>
+                <p className="font-mono text-xs text-[#34D399] mt-1">{site.role}</p>
               </div>
             </div>
             <p className="text-sm text-[#B9BFD2] leading-relaxed max-w-md">
-              深耕 Unity3D 客户端架构、MOBA/ARPG 性能优化与研发自动化工具链，持续沉淀工程实战笔记。
+              {t('Engineering notes on Unity3D client architecture, MOBA and ARPG performance, and developer automation.', '深耕 Unity3D 客户端架构、MOBA/ARPG 性能优化与研发自动化工具链，持续沉淀工程实战笔记。')}
             </p>
             <div className="flex flex-wrap gap-2 pt-1">
               <span className="px-2.5 py-1 rounded-md bg-white/10 font-mono text-xs text-[#FBBF24]">
-                BASE: {SITE_META.location}
+                {t(`BASE: ${site.location}`, `所在地：${site.location}`)}
               </span>
               <span className="px-2.5 py-1 rounded-md bg-white/10 font-mono text-xs text-[#60A5FA]">
-                EXP: 5.5+ YRS
+                {t('EXP: 5.5+ YRS', '经验：5.5+ 年')}
               </span>
             </div>
           </div>
@@ -50,7 +53,7 @@ const Footer = () => {
           {/* Site Navigation */}
           <div className="md:col-span-4">
             <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#34D399] mb-4">
-              NAVIGATION
+              {t('NAVIGATION', '站内导航')}
             </h3>
             <div className="grid grid-cols-2 gap-y-3 gap-x-6">
               {navLinks.map((link) => (
@@ -69,7 +72,7 @@ const Footer = () => {
           {/* Direct Channels */}
           <div className="md:col-span-3 space-y-3">
             <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#FBBF24] mb-4">
-              CONNECT
+              {t('CONNECT', '联系')}
             </h3>
             <div className="space-y-2.5 text-sm">
               <a
@@ -100,8 +103,8 @@ const Footer = () => {
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs font-mono text-[#8790AA]">
-          <p>© {currentYear} {SITE_META.englishName} ({SITE_META.shortName}). All rights reserved.</p>
-          <p>Crafted with Next.js 14 · Tailwind CSS · HTML5 Canvas</p>
+          <p>© {currentYear} {site.author} ({SITE_META.shortName}). {t('All rights reserved.', '保留所有权利。')}</p>
+          <p>{t('Built with Next.js 14 · Tailwind CSS · HTML5 Canvas', '使用 Next.js 14 · Tailwind CSS · HTML5 Canvas 构建')}</p>
         </div>
       </div>
     </footer>

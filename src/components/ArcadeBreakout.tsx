@@ -1,3 +1,4 @@
+import { useLanguage } from '@/lib/language';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 type GameMode = 'brick' | 'rally';
@@ -84,6 +85,7 @@ function createBumpers(): Bumper[] {
 }
 
 const ArcadeBreakout = () => {
+  const { t } = useLanguage();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [mode, setMode] = useState<GameMode>('brick');
   const [status, setStatus] = useState<GameStatus>('ready');
@@ -468,7 +470,7 @@ const ArcadeBreakout = () => {
       ctx.font = '700 11px ui-monospace, SFMono-Regular, monospace';
       ctx.textAlign = 'left';
       ctx.fillText(
-        st.mode === 'brick' ? 'MODE: UNITY FRAME OPTIMIZER' : 'MODE: ENERGY BUMPER RALLY',
+        st.mode === 'brick' ? t('MODE: UNITY FRAME OPTIMIZER', '模式：UNITY 帧率优化') : t('MODE: ENERGY BUMPER RALLY', '模式：能量弹射'),
         22,
         30
       );
@@ -549,17 +551,17 @@ const ArcadeBreakout = () => {
         ctx.font = '800 20px system-ui, -apple-system, sans-serif';
         const titleText =
           st.status === 'ready'
-            ? '点击画布或「开始游戏」发球'
+            ? t('Click the canvas or select Start to launch', '点击画布或「开始游戏」发球')
             : st.status === 'paused'
-            ? '游戏已暂停'
+            ? t('Game paused', '游戏已暂停')
             : st.status === 'won'
-            ? '性能瓶颈全部清空！STAGE CLEAR'
-            : '帧率告急 · GAME OVER';
-        ctx.fillText(titleText, LOGICAL_W / 2, 180);
+            ? t('Stage clear! All bottlenecks removed', '性能瓶颈全部清空！')
+            : t('Frame rate critical · Game over', '帧率告急 · 游戏结束');
+        ctx.fillText(titleText, LOGICAL_W / 2, 180, LOGICAL_W - 310);
 
         ctx.fillStyle = '#94A3B8';
         ctx.font = '600 12px ui-monospace, SFMono-Regular, monospace';
-        ctx.fillText('MOUSE / TOUCH DRAG OR A-D / ←-→ KEYS', LOGICAL_W / 2, 212);
+        ctx.fillText(t('MOUSE / TOUCH DRAG OR A-D / ←-→ KEYS', '鼠标 / 手指拖动，或按 A/D / ←/→'), LOGICAL_W / 2, 212);
       }
 
       rafId = window.requestAnimationFrame(step);
@@ -567,7 +569,7 @@ const ArcadeBreakout = () => {
 
     rafId = window.requestAnimationFrame(step);
     return () => window.cancelAnimationFrame(rafId);
-  }, [syncBestScore]);
+  }, [syncBestScore, t]);
 
   const updatePointer = (clientX: number) => {
     const canvas = canvasRef.current;
@@ -589,7 +591,7 @@ const ArcadeBreakout = () => {
         }
       }}
       tabIndex={0}
-      aria-label="Unity 性能街机互动小游戏"
+      aria-label={t('Unity performance arcade game', 'Unity 性能街机互动小游戏')}
     >
       {/* Top Cabinet Bar */}
       <div className="px-4 sm:px-6 py-3.5 border-b-2 border-[var(--border-ink)] bg-[#14141A] text-[#FAF7F2] flex flex-wrap items-center justify-between gap-3">
@@ -600,7 +602,7 @@ const ArcadeBreakout = () => {
             <span className="w-3 h-3 rounded-full bg-[#34D399]" />
           </span>
           <span className="font-mono text-xs sm:text-sm font-bold tracking-wider">
-            ARCADE LAB · ZERO-DEP CANVAS ENGINE
+            {t('ARCADE LAB · ZERO-DEP CANVAS ENGINE', '街机实验室 · 零依赖 CANVAS 引擎')}
           </span>
         </div>
 
@@ -615,7 +617,7 @@ const ArcadeBreakout = () => {
                 : 'bg-white/10 text-[#D6DAE8] border-white/20 hover:bg-white/20'
             }`}
           >
-            砖块突围
+            {t('Brick Breakout', '砖块突围')}
           </button>
           <button
             type="button"
@@ -626,7 +628,7 @@ const ArcadeBreakout = () => {
                 : 'bg-white/10 text-[#D6DAE8] border-white/20 hover:bg-white/20'
             }`}
           >
-            像素弹射
+            {t('Pixel Rally', '像素弹射')}
           </button>
         </div>
       </div>
@@ -635,13 +637,13 @@ const ArcadeBreakout = () => {
       <div className="px-4 sm:px-6 py-3 border-b-2 border-[var(--border-ink)] bg-[var(--bg-tertiary)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs font-bold">
           <span className="px-2.5 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)]">
-            SCORE <strong className="text-[var(--accent-primary)] ml-1">{score}</strong>
+            {t('SCORE', '得分')} <strong className="text-[var(--accent-primary)] ml-1">{score}</strong>
           </span>
           <span className="px-2.5 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)]">
-            BEST <strong className="text-[var(--accent-amber)] ml-1">{bestScore}</strong>
+            {t('BEST', '最高分')} <strong className="text-[var(--accent-amber)] ml-1">{bestScore}</strong>
           </span>
           <span className="px-2.5 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)]">
-            COMBO <strong className="text-[var(--accent-cobalt)] ml-1">x{Math.max(1, combo)}</strong>
+            {t('COMBO', '连击')} <strong className="text-[var(--accent-cobalt)] ml-1">x{Math.max(1, combo)}</strong>
           </span>
           <span className="hidden sm:inline-flex px-2.5 py-1 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)]">
             FPS <strong className="text-[var(--accent-primary)] ml-1">{fpsDisplay}</strong>
@@ -655,19 +657,19 @@ const ArcadeBreakout = () => {
             className="px-3.5 py-1.5 rounded-lg border-2 border-[var(--border-ink)] bg-[#14141A] text-[#FAF7F2] dark:bg-[#34D399] dark:text-[#0B1914] font-bold text-xs shadow-[2px_2px_0_0_var(--shadow-ink)] hover:-translate-y-0.5 transition-transform"
           >
             {status === 'playing'
-              ? '暂停'
+              ? t('Pause', '暂停')
               : status === 'paused'
-              ? '继续'
+              ? t('Resume', '继续')
               : status === 'ready'
-              ? '开始游戏'
-              : '再来一局'}
+              ? t('Start game', '开始游戏')
+              : t('Play again', '再来一局')}
           </button>
           <button
             type="button"
             onClick={() => resetGame(mode, false)}
             className="px-3.5 py-1.5 rounded-lg border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)] text-[var(--text-primary)] font-bold text-xs shadow-[2px_2px_0_0_var(--shadow-ink)] hover:-translate-y-0.5 transition-transform"
           >
-            重置
+            {t('Reset', '重置')}
           </button>
         </div>
       </div>
@@ -695,7 +697,7 @@ const ArcadeBreakout = () => {
           />
         </div>
         <p className="mt-3 text-center font-mono text-[11px] sm:text-xs text-[#94A3B8]">
-          操作说明：鼠标移动 / 手机触屏拖动挡板，或使用键盘 A/D、←/→；画布外区域可正常滚动页面。
+          {t('Move the paddle with a mouse, drag it on a touchscreen, or use A/D or the arrow keys. Scroll the page outside the canvas.', '操作说明：鼠标移动 / 手机触屏拖动挡板，或使用键盘 A/D、←/→；画布外区域可正常滚动页面。')}
         </p>
       </div>
     </div>

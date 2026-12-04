@@ -8,6 +8,7 @@ const postsDirectory = path.join(process.cwd(), 'src/content/blog');
 // 博客文章元数据类型
 export interface PostMeta {
   slug: string;
+  language: string;
   title: string;
   date: string;
   excerpt: string;
@@ -117,6 +118,7 @@ export function getPostBySlug(slug: string): Post | null {
 
   return {
     slug,
+    language: typeof data.lang === 'string' && data.lang.trim() ? data.lang.trim() : 'zh-CN',
     title: data.title || '',
     date: dateString,
     excerpt: data.excerpt || '',

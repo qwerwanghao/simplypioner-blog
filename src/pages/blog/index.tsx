@@ -1,3 +1,4 @@
+import { useLanguage } from '@/lib/language';
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { GetStaticProps } from 'next';
@@ -11,14 +12,15 @@ interface BlogPageProps {
 }
 
 const BlogPage = ({ posts, tags }: BlogPageProps) => {
-  const categories = useMemo(() => ['全部', ...tags], [tags]);
-  const [activeCategory, setActiveCategory] = useState('全部');
+  const { t } = useLanguage();
+  const categories = [null, ...tags];
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredPosts = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return posts.filter((post) => {
-      const categoryMatch = activeCategory === '全部' || post.tags.includes(activeCategory);
+      const categoryMatch = activeCategory === null || post.tags.includes(activeCategory);
       const searchMatch =
         q === '' ||
         post.title.toLowerCase().includes(q) ||
@@ -30,8 +32,8 @@ const BlogPage = ({ posts, tags }: BlogPageProps) => {
 
   return (
     <Layout
-      title="技术博客 | 王浩 · SimplyPioner"
-      description="分享 Unity3D 游戏客户端架构、性能优化、游戏经济循环与研发工具链的深度长文"
+      title={t('Technical Blog', '技术博客')}
+      description={t('In-depth articles on Unity3D client architecture, performance optimization, game economies, and developer tooling.', '分享 Unity3D 游戏客户端架构、性能优化、游戏经济循环与研发工具链的深度长文')}
       canonicalPath="/blog"
     >
       {/* Header & Controls Band */}
@@ -43,12 +45,12 @@ const BlogPage = ({ posts, tags }: BlogPageProps) => {
             transition={{ duration: 0.4 }}
             className="max-w-3xl space-y-4"
           >
-            <span className="arcade-kicker">DEV BLOG · {posts.length} ARTICLES</span>
+            <span className="arcade-kicker">{t(`DEV BLOG · ${posts.length} ARTICLES`, `技术博客 · ${posts.length} 篇文章`)}</span>
             <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-[var(--band-cobalt-ink)]">
-              游戏研发与系统设计博客
+              {t('Game Development and Systems Design Blog', '游戏研发与系统设计博客')}
             </h1>
             <p className="text-base sm:text-lg text-[var(--text-primary)]/85 leading-relaxed">
-              收录 Unity 性能实战、UGUI 渲染优化、服务器高并发治理、ARPG 经济循环与情绪杠杆等原创长文，支持实时检索与标签筛选。
+              {t('Browse original articles on Unity performance, UGUI rendering, server concurrency, ARPG economies, and emotional leverage in game design. Search or filter by topic.', '收录 Unity 性能实战、UGUI 渲染优化、服务器高并发治理、ARPG 经济循环与情绪杠杆等原创长文，支持实时检索与标签筛选。')}
             </p>
           </motion.div>
 
@@ -57,8 +59,8 @@ const BlogPage = ({ posts, tags }: BlogPageProps) => {
             <div className="relative">
               <input
                 type="text"
-                aria-label="搜索文章"
-                placeholder="搜索标题、摘要或标签（例如 Unity、性能、暗黑）..."
+                aria-label={t('Search articles', '搜索文章')}
+                placeholder={t('Search titles, summaries, or tags (try Unity)…', '搜索标题、摘要或标签（例如 Unity、性能、暗黑）...')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-11 pr-20 py-3.5 rounded-xl border-2 border-[var(--border-ink)] bg-[var(--bg-secondary)] text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] shadow-[3px_3px_0_0_var(--shadow-ink)] font-medium text-sm sm:text-base focus:outline-none"
@@ -82,19 +84,19 @@ const BlogPage = ({ posts, tags }: BlogPageProps) => {
                   onClick={() => setSearchQuery('')}
                   className="absolute right-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg border border-[var(--border-ink)] bg-[var(--bg-tertiary)] font-mono text-xs font-bold text-[var(--text-primary)]"
                 >
-                  清除
+                  {t('Clear', '清除')}
                 </button>
               )}
             </div>
           </div>
 
           {/* Tag Pills */}
-          <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="文章标签筛选">
+          <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label={t('Filter articles by tag', '文章标签筛选')}>
             {categories.map((category) => {
               const active = activeCategory === category;
               return (
                 <button
-                  key={category}
+                  key={category === null ? 'all' : `tag:${category}`}
                   type="button"
                   role="tab"
                   aria-selected={active}
@@ -105,7 +107,7 @@ const BlogPage = ({ posts, tags }: BlogPageProps) => {
                       : 'bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:-translate-y-0.5'
                   }`}
                 >
-                  {category === '全部' ? `全部 (${posts.length})` : `#${category}`}
+                  {category === null ? t(`All (${posts.length})`, `全部 (${posts.length})`) : `#${category}`}
                 </button>
               );
             })}
@@ -118,18 +120,18 @@ const BlogPage = ({ posts, tags }: BlogPageProps) => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
           <div className="flex items-center justify-between mb-6 text-xs font-mono font-bold text-[var(--text-tertiary)]">
             <span>
-              SHOWING {filteredPosts.length} OF {posts.length} POSTS
+              {t(`Showing ${filteredPosts.length} of ${posts.length} posts`, `显示 ${filteredPosts.length} / ${posts.length} 篇文章`)}
             </span>
-            {(activeCategory !== '全部' || searchQuery.trim() !== '') && (
+            {(activeCategory !== null || searchQuery.trim() !== '') && (
               <button
                 type="button"
                 onClick={() => {
-                  setActiveCategory('全部');
+                  setActiveCategory(null);
                   setSearchQuery('');
                 }}
                 className="text-[var(--accent-cobalt)] hover:underline"
               >
-                重置筛选
+                {t('Reset filters', '重置筛选')}
               </button>
             )}
           </div>
@@ -143,23 +145,23 @@ const BlogPage = ({ posts, tags }: BlogPageProps) => {
           ) : (
             <div className="arcade-card p-12 text-center max-w-lg mx-auto">
               <p className="font-mono text-sm font-black text-[var(--accent-crimson)] mb-2">
-                NO MATCH FOUND
+                {t('NO MATCH FOUND', '无匹配结果')}
               </p>
               <p className="text-lg font-bold text-[var(--text-primary)] mb-2">
-                没有找到符合条件的文章
+                {t('No articles match your search', '没有找到符合条件的文章')}
               </p>
               <p className="text-sm text-[var(--text-secondary)] mb-6">
-                试试更换关键词，或切换回全部标签浏览全部 {posts.length} 篇长文。
+                {t(`Try another keyword or clear the filters to browse all ${posts.length} articles.`, `试试更换关键词，或切换回全部标签浏览全部 ${posts.length} 篇长文。`)}
               </p>
               <button
                 type="button"
                 onClick={() => {
                   setSearchQuery('');
-                  setActiveCategory('全部');
+                  setActiveCategory(null);
                 }}
                 className="arcade-btn arcade-btn-primary"
               >
-                查看全部文章
+                {t('View all articles', '查看全部文章')}
               </button>
             </div>
           )}
