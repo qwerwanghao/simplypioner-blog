@@ -106,6 +106,7 @@ summary:hover, .quick > :hover, .row:hover, .entry:hover h2, .tree a:hover { tex
   background: linear-gradient(90deg, #45463f, #898982 4px, transparent 4px) 0 0 / 11px 100%;
   filter: drop-shadow(1px 1px 0 var(--high));
 }
+.console > .hardware::after { top: 72px; height: 14px; }
 .console::after { top: auto; right: auto; left: -18px; bottom: 104px; width: 60px; transform: rotate(90deg); }
 .rack {
   position: absolute;
