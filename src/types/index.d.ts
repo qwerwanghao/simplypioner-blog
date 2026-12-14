@@ -109,24 +109,3 @@ declare module 'next/link' {
   const Link: any;
   export default Link;
 }
-
-declare module 'framer-motion' {
-  export const motion: any;
-  export const AnimatePresence: any;
-}
-
-declare module 'react-icons/fi' {
-  export const FiMenu: any;
-  export const FiX: any;
-  export const FiGithub: any;
-  export const FiTwitter: any;
-  export const FiLinkedin: any;
-  export const FiMail: any;
-  export const FiArrowRight: any;
-  export const FiCalendar: any;
-  export const FiClock: any;
-  export const FiArrowLeft: any;
-  export const FiShare2: any;
-  export const FiMapPin: any;
-  export const FiExternalLink: any;
-} 

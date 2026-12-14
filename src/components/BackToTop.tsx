@@ -13,7 +13,7 @@ const BackToTop = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   return (
@@ -27,7 +27,7 @@ const BackToTop = () => {
           whileHover={{ y: -3 }}
           whileTap={{ scale: 0.94 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-xl border-2 border-[var(--border-ink)] bg-[#FBBF24] text-[#14141A] shadow-[3px_3px_0_0_var(--shadow-ink)] flex items-center justify-center font-black"
+          className="key fixed bottom-6 right-6 z-40"
           aria-label={t('Back to top', '返回顶部')}
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

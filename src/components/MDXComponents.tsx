@@ -40,7 +40,9 @@ const CustomImage = ({
   alt,
   ...props
 }: React.ImgHTMLAttributes<HTMLImageElement>) => {
+  const [failedSrc, setFailedSrc] = React.useState('');
   if (!src) return null;
+  if (failedSrc === src) return <CustomLink href={src}>{alt || src} ↗</CustomLink>;
   const isExternal = src.startsWith('http');
 
   return (
@@ -52,6 +54,7 @@ const CustomImage = ({
             src={src}
             alt={alt || ''}
             decoding="async"
+            onError={() => setFailedSrc(src)}
             className="w-full h-auto block"
             {...props}
           />
